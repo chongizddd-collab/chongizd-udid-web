@@ -6,13 +6,38 @@
 <meta name="theme-color" content="#050505">
 <title>chongizd-udid</title>
 <style>
+:root{color-scheme:dark;font-family:Arial,system-ui,sans-serif;background:#050505;color:#fff}
 *{box-sizing:border-box}
-html,body{margin:0;min-height:100%;background:#050505}
-body{min-height:100vh;display:grid;place-items:center;font-family:Arial,system-ui,sans-serif;color:#fff}
-main{font-size:clamp(32px,9vw,54px);font-weight:800;letter-spacing:-1.5px}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 38%,#351014 0,transparent 52%),#050505;display:grid;place-items:center;padding:24px}
+main{width:min(100%,520px);text-align:center}
+.crown{width:72px;height:58px;color:#ef2633;margin-bottom:12px}
+.brand{font-size:clamp(38px,10vw,58px);font-weight:900;font-style:italic;letter-spacing:-2px}
+.brand span{color:#ef2633}
+.sub{margin:13px 0 32px;font-size:14px;letter-spacing:4px;font-weight:800}
+.sub b{color:#ef2633}
+.panel{padding:30px 22px;border:1px solid #492126;border-radius:18px;background:linear-gradient(145deg,#171313,#090909);box-shadow:0 20px 70px #000}
+.tag{color:#ef626b;font-size:10px;letter-spacing:3px;font-weight:900}
+h1{font-size:clamp(23px,6vw,30px);letter-spacing:1px;margin:15px 0}
+.rule{height:2px;width:54px;background:#ed2937;margin:20px auto}
+.message{font-size:14px;color:#bdb5b5;line-height:1.7;margin:0}
+.status{display:inline-flex;align-items:center;gap:9px;margin-top:24px;padding:11px 15px;border:1px solid #633036;border-radius:30px;color:#ffb2b7;font-size:11px;font-weight:900;letter-spacing:1.5px}
+.dot{width:7px;height:7px;border-radius:50%;background:#ed2937;box-shadow:0 0 12px #ed2937}
+footer{margin-top:27px;color:#777;font-size:9px;letter-spacing:2px}
 </style>
 </head>
 <body>
-<main>chongizd-udid</main>
+<main>
+<svg class="crown" viewBox="0 0 100 76" fill="none" aria-hidden="true"><path d="M8 17 31 32 49 5 68 32 92 17 79 67H21L8 17Z" stroke="currentColor" stroke-width="7" stroke-linejoin="round"/><path d="M21 67H79" stroke="currentColor" stroke-width="7" stroke-linecap="round"/></svg>
+<div class="brand">CHONG<span>IZD</span></div>
+<div class="sub"><b>•</b> UDID DEVICE <b>•</b></div>
+<section class="panel">
+<div class="tag">CHONGIZD DEVICE PORTAL</div>
+<h1>MANTENIMIENTO TEMPORAL</h1>
+<div class="rule"></div>
+<p class="message">Estamos realizando mejoras en el servicio.<br>Vuelve a intentarlo más tarde.</p>
+<div class="status"><span class="dot"></span> SERVICIO EN MANTENIMIENTO</div>
+</section>
+<footer>CHONGIZD • PRIVATE DEVICE PORTAL</footer>
+</main>
 </body>
 </html>
