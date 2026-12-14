@@ -34,9 +34,9 @@ input[type=file]{display:block;position:relative;width:100%;height:auto;margin-t
 <div id="fileinfo" class="notice" style="display:none" aria-live="polite"></div>
 <div class="device-card" style="margin-top:14px;text-align:left">
 <h2>O CARGAR DESDE MEDIAFIRE</h2>
-<label for="mediafire-url" style="display:block;color:#c9bfc0;font-size:11px;margin-bottom:8px">Pega un enlace de descarga directa de tu Sysdiagnose:</label>
+<label for="mediafire-url" style="display:block;color:#c9bfc0;font-size:11px;margin-bottom:8px">Pega el enlace de MediaFire para abrirlo y descargar el archivo:</label>
 <input id="mediafire-url" type="url" inputmode="url" placeholder="https://www.mediafire.com/..." autocomplete="url" style="width:100%;padding:12px;border:1px solid #633036;border-radius:9px;background:#0d0a0b;color:#fff;font-size:12px">
-<button class="action" id="mediafire-load" type="button">DESCARGAR DESDE MEDIAFIRE</button>
+<button class="action" id="mediafire-load" type="button">ABRIR MEDIAFIRE</button>
 <div id="mediafire-status" class="result-row" style="display:none" aria-live="polite"></div>
 </div>
 <button class="action" id="scan" type="button">INICIAR ANÁLISIS</button>
@@ -62,32 +62,14 @@ const rules=[
 function setProgress(n,msg){bar.style.width=n+'%';percent.textContent=n+'%';phase.textContent=msg;}
 function syncSelectedFile(){chosen=(picker&&picker.files&&picker.files.length)?picker.files[0]:null;results.style.display='none';results.innerHTML='';if(!chosen){info.style.display='none';return;}info.style.display='block';info.textContent='Archivo seleccionado: '+chosen.name+' · '+(chosen.size/1048576).toFixed(2)+' MB. Pulsa INICIAR ANÁLISIS para comenzar.';scan.disabled=false;}picker.addEventListener('change',syncSelectedFile);picker.addEventListener('input',syncSelectedFile);
 const mediafireUrl=document.getElementById('mediafire-url'),mediafireLoad=document.getElementById('mediafire-load'),mediafireStatus=document.getElementById('mediafire-status');
-mediafireLoad.addEventListener('click',async()=>{
+mediafireLoad.addEventListener('click',()=>{
  const raw=(mediafireUrl.value||'').trim();
  if(!raw){mediafireStatus.style.display='block';mediafireStatus.textContent='Pega primero el enlace de MediaFire.';return;}
  let url;try{url=new URL(raw);}catch{mediafireStatus.style.display='block';mediafireStatus.textContent='El enlace no tiene un formato válido.';return;}
- if(url.protocol!=='https:'||!/(^|\.)mediafire\.com$/i.test(url.hostname)){mediafireStatus.style.display='block';mediafireStatus.textContent='Por seguridad, usa un enlace HTTPS de mediafire.com.';return;}
- mediafireLoad.disabled=true;mediafireLoad.textContent='DESCARGANDO…';mediafireStatus.style.display='block';mediafireStatus.textContent='Intentando descargar el archivo directamente en este navegador. No se enviará a nuestro servidor.';
- try{
-  const response=await fetch(url.href,{method:'GET',mode:'cors',credentials:'omit',redirect:'follow'});
-  if(!response.ok)throw new Error('MediaFire respondió con el estado '+response.status+'.');
-  const type=(response.headers.get('content-type')||'').toLowerCase();
-  if(type.includes('text/html'))throw new Error('Ese enlace abrió la página de MediaFire, no el archivo directo. Copia el enlace de descarga directa.');
-  const blob=await response.blob();
-  if(!blob.size)throw new Error('La descarga llegó vacía.');
-  if(blob.size>500*1048576)throw new Error('El archivo supera el límite de 500 MB.');
-  const disposition=response.headers.get('content-disposition')||'';
-  const match=disposition.match(/filename\*?=(?:UTF-8''|")?([^";]+)/i);
-  let filename=match?decodeURIComponent(match[1].replace(/"/g,'')):decodeURIComponent(new URL(response.url).pathname.split('/').pop()||'sysdiagnose.tar.gz');
-  if(!/\.(?:tar\.gz|tgz|gz)$/i.test(filename))filename='sysdiagnose.tar.gz';
-  chosen=new File([blob],filename,{type:'application/gzip',lastModified:Date.now()});
-  picker.value='';results.style.display='none';results.innerHTML='';
-  info.style.display='block';info.textContent='Archivo descargado desde MediaFire: '+chosen.name+' · '+(chosen.size/1048576).toFixed(2)+' MB. Ya puedes iniciar el análisis.';
-  mediafireStatus.textContent='Descarga completada. El archivo quedó en memoria del navegador para analizarlo.';
-  scan.disabled=false;
- }catch(err){
-  mediafireStatus.textContent=(err instanceof TypeError?'No se pudo leer el archivo desde MediaFire. Es posible que MediaFire bloquee la descarga desde otras páginas (CORS). Usa el enlace de descarga directa o descarga el archivo en Archivos y selecciónalo arriba. ': '')+(err.message||'Error de descarga.');
- }finally{mediafireLoad.disabled=false;mediafireLoad.textContent='DESCARGAR DESDE MEDIAFIRE';}
+ if(url.protocol!=='https:'||!/(^|\\.)mediafire\\.com$/i.test(url.hostname)){mediafireStatus.style.display='block';mediafireStatus.textContent='Por seguridad, usa un enlace HTTPS de mediafire.com.';return;}
+ window.open(url.href,'_blank','noopener,noreferrer');
+ mediafireStatus.style.display='block';
+ mediafireStatus.textContent='Se abrió MediaFire en otra pestaña. Descarga el Sysdiagnose desde allí; después vuelve aquí, pulsa Seleccionar Sysdiagnose y elige el archivo en Archivos. La descarga automática desde esta página puede fallar por CORS.';
 });
 function octal(bytes){const s=new TextDecoder().decode(bytes).replace(/\0.*$/,'').trim();return parseInt(s.replace(/[^0-7]/g,''),8)||0;}
 class TarStreamScanner{
