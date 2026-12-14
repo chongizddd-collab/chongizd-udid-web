@@ -57,7 +57,11 @@ const rules=[
  {cat:'Jailbreak / modificación del sistema',label:'Herramienta asociada a jailbreak o modificación del sistema',re:/\b(checkra1n|palera1n|unc0ver|dopamine|taurine|odyssey|electra|trollstore|ellekit|libhooker|cydia|sileo|zebra|snowboard|substitute|mobilesubstrate|libsubstrate)\b/ig},
  {cat:'Instrumentación / depuración',label:'Herramienta que puede permitir instrumentar o alterar procesos',re:/\b(frida(?:-server|-gadget)?|cycript|objection|lldb|debugserver|flexing|flexdecrypt)\b/ig},
  {cat:'Acceso avanzado / administración',label:'Herramienta de acceso avanzado que conviene revisar',re:/\b(filza|newterm(?:inal)?|openssh(?:-server|-client)?|ish shell)\b/ig},
- {cat:'Instalación alternativa',label:'Tienda o instalador alternativo; no implica por sí solo un hack',re:/\b(altstore|sideloadly|sidestore|esign|gbox|scarlet)\b/ig}
+ {cat:'Instalación alternativa',label:'Tienda o instalador alternativo; no implica por sí solo un hack',re:/\b(altstore|sideloadly|sidestore|esign|gbox|scarlet)\b/ig},
+ {cat:'Gestión MDM / administración remota',label:'Referencia a gestión del dispositivo por perfiles MDM; puede ser legítima en equipos de empresa o colegio',re:/\b(com\.apple\.mdm|com\.apple\.remotemanagement|MDMClient|DeviceManagement|ManagedConfiguration)\b/ig},
+ {cat:'Perfiles de configuración',label:'Referencia a instalación o carga de perfiles de configuración',re:/\b(ConfigurationProfile|com\.apple\.configurationprofiles|PayloadType.{0,80}(?:Configuration|Profile)|\.mobileconfig)\b/ig},
+ {cat:'Configuración de red',label:'Referencia a ajustes de proxy o DNS que conviene verificar',re:/\b(ProxyAutoConfigURLString|HTTPProxy|HTTPSProxy|HTTPEnable|DNSSettings|DNSProtocol|com\.apple\.dnsSettings\.managed)\b/ig},
+ {cat:'Certificados',label:'Referencia a certificados raíz o certificados instalados mediante perfiles',re:/\b(PayloadCertificateFileName|RootCertificate|CertificatePayload|com\.apple\.security\.root)\b/ig}
 ];
 function setProgress(n,msg){bar.style.width=n+'%';percent.textContent=n+'%';phase.textContent=msg;}
 function syncSelectedFile(){chosen=(picker&&picker.files&&picker.files.length)?picker.files[0]:null;results.style.display='none';results.innerHTML='';if(!chosen){info.style.display='none';return;}info.style.display='block';info.textContent='Archivo seleccionado: '+chosen.name+' · '+(chosen.size/1048576).toFixed(2)+' MB. Pulsa INICIAR ANÁLISIS para comenzar.';scan.disabled=false;}picker.addEventListener('change',syncSelectedFile);picker.addEventListener('input',syncSelectedFile);
