@@ -66,7 +66,8 @@ mediafireLoad.addEventListener('click',()=>{
  const raw=(mediafireUrl.value||'').trim();
  if(!raw){mediafireStatus.style.display='block';mediafireStatus.textContent='Pega primero el enlace de MediaFire.';return;}
  let url;try{url=new URL(raw);}catch{mediafireStatus.style.display='block';mediafireStatus.textContent='El enlace no tiene un formato válido.';return;}
- if(url.protocol!=='https:'||!/(^|\\.)mediafire\\.com$/i.test(url.hostname)){mediafireStatus.style.display='block';mediafireStatus.textContent='Por seguridad, usa un enlace HTTPS de mediafire.com.';return;}
+ const host=url.hostname.toLowerCase();
+ if(url.protocol!=='https:'||(host!=='mediafire.com'&&!host.endsWith('.mediafire.com'))){mediafireStatus.style.display='block';mediafireStatus.textContent='Por seguridad, usa un enlace HTTPS de mediafire.com.';return;}
  window.open(url.href,'_blank','noopener,noreferrer');
  mediafireStatus.style.display='block';
  mediafireStatus.textContent='Se abrió MediaFire en otra pestaña. Descarga el Sysdiagnose desde allí; después vuelve aquí, pulsa Seleccionar Sysdiagnose y elige el archivo en Archivos. La descarga automática desde esta página puede fallar por CORS.';
