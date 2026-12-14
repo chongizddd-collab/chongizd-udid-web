@@ -1,17 +1,42 @@
 <!doctype html>
-<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#050505"><title>chongizd</title>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#050505">
+<title>CHONGIZD • Portal</title>
 <style>
-:root{color-scheme:dark;font-family:Arial,system-ui,sans-serif;background:#050505;color:#fff}*{box-sizing:border-box}
-body{margin:0;min-height:100vh;display:grid;place-items:center;padding:26px 18px;background:radial-gradient(ellipse at 50% 15%,#351014 0,transparent 48%),#050505}
-main{width:min(100%,560px);text-align:center}.crown{width:60px;height:46px;color:#ef2633;margin-bottom:8px}.brand{font-size:clamp(38px,10vw,56px);font-weight:900;font-style:italic;letter-spacing:-2px}.brand span{color:#ef2633}
-.sub{margin:10px 0 28px;font-size:11px;letter-spacing:3px;color:#ddd;font-weight:800}.sub b{color:#ef2633}
-.cards{display:grid;gap:14px}.card{display:block;text-align:left;text-decoration:none;color:#fff;padding:23px 20px;border:1px solid #492126;border-radius:18px;background:linear-gradient(145deg,#171313,#090909);box-shadow:0 15px 45px #000;transition:border-color .2s,transform .2s}.card:active{transform:scale(.99)}.card:hover{border-color:#ef2633}
-.kicker{font-size:10px;letter-spacing:2px;color:#ef626b;font-weight:900}.card h1{font-size:24px;margin:10px 0 7px}.card p{font-size:13px;line-height:1.6;color:#bdb5b5;margin:0}.go{display:inline-block;margin-top:17px;background:#d92332;color:#fff;padding:11px 16px;border-radius:9px;font-size:11px;font-weight:900;letter-spacing:1px}
-footer{margin-top:28px;color:#777;font-size:9px;letter-spacing:2px}
-</style></head><body><main>
+:root{color-scheme:dark;font-family:Arial,system-ui,sans-serif;background:#050505;color:#fff}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px 18px;background:radial-gradient(ellipse at 50% 15%,#351014 0,transparent 48%),#050505}
+main{width:min(100%,560px);text-align:center}
+.crown{width:60px;height:46px;color:#ef2633;margin-bottom:8px}
+.brand{font-size:clamp(38px,10vw,56px);font-weight:900;font-style:italic;letter-spacing:-2px}
+.brand span{color:#ef2633}
+.sub{margin:10px 0 28px;font-size:11px;letter-spacing:3px;color:#ddd;font-weight:800}
+.sub b{color:#ef2633}
+.panel{padding:30px 22px;border:1px solid #492126;border-radius:18px;background:linear-gradient(145deg,#171313,#090909);box-shadow:0 15px 45px #000}
+.status{display:inline-block;padding:8px 12px;border:1px solid #70232b;border-radius:999px;color:#ff737c;font-size:10px;font-weight:900;letter-spacing:2px}
+h1{font-size:clamp(22px,6vw,30px);line-height:1.2;margin:22px 0 10px}
+h1 span{color:#ef2633}
+p{font-size:13px;line-height:1.7;color:#bdb5b5;margin:0}
+.rule{height:1px;background:linear-gradient(90deg,transparent,#63232a,transparent);margin:24px 0}
+footer{margin-top:25px;color:#777;font-size:9px;letter-spacing:2px}
+</style>
+</head>
+<body>
+<main>
 <svg class="crown" viewBox="0 0 100 76" fill="none" aria-hidden="true"><path d="M8 17 31 32 49 5 68 32 92 17 79 67H21L8 17Z" stroke="currentColor" stroke-width="7" stroke-linejoin="round"/><path d="M21 67H79" stroke="currentColor" stroke-width="7" stroke-linecap="round"/></svg>
-<div class="brand">CHONG<span>IZD</span></div><div class="sub"><b>•</b> DEVICE PORTAL <b>•</b></div>
-<div class="cards">
-<a class="card" href="./udid.html"><div class="kicker">01 / DEVICE REGISTRATION</div><h1>UDID</h1><p>Sección de registro e identificación del dispositivo.</p><span class="go">ENTRAR A UDID →</span></a>
-<a class="card" href="./scanner.html"><div class="kicker">02 / SECURITY LAB</div><h1>SYS DIAGNOSE SCANNER</h1><p>Analizador independiente de archivos Sysdiagnose. El archivo se procesa localmente en el navegador.</p><span class="go">ABRIR SCANNER →</span></a>
-</div><footer>CHONGIZD • PRIVATE DEVICE PORTAL</footer></main></body></html>
+<div class="brand">CHONG<span>IZD</span></div>
+<div class="sub"><b>•</b> DEVICE PORTAL <b>•</b></div>
+<section class="panel" aria-live="polite">
+<div class="status">ACCESO DESHABILITADO</div>
+<h1>Página deshabilitada<br><span>por CHONGIZD</span></h1>
+<p>Este portal se encuentra temporalmente fuera de servicio.</p>
+<div class="rule"></div>
+<p>CHONGIZD • PRIVATE DEVICE PORTAL</p>
+</section>
+<footer>© CHONGIZD</footer>
+</main>
+</body>
+</html>
