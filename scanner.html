@@ -62,15 +62,31 @@ const rules=[
 function setProgress(n,msg){bar.style.width=n+'%';percent.textContent=n+'%';phase.textContent=msg;}
 function syncSelectedFile(){chosen=(picker&&picker.files&&picker.files.length)?picker.files[0]:null;results.style.display='none';results.innerHTML='';if(!chosen){info.style.display='none';return;}info.style.display='block';info.textContent='Archivo seleccionado: '+chosen.name+' · '+(chosen.size/1048576).toFixed(2)+' MB. Pulsa INICIAR ANÁLISIS para comenzar.';scan.disabled=false;}picker.addEventListener('change',syncSelectedFile);picker.addEventListener('input',syncSelectedFile);
 const mediafireUrl=document.getElementById('mediafire-url'),mediafireLoad=document.getElementById('mediafire-load'),mediafireStatus=document.getElementById('mediafire-status');
-mediafireLoad.addEventListener('click',()=>{
+mediafireLoad.addEventListener('click',async()=>{
  const raw=(mediafireUrl.value||'').trim();
- if(!raw){mediafireStatus.style.display='block';mediafireStatus.textContent='Pega primero el enlace de MediaFire.';return;}
- let url;try{url=new URL(raw);}catch{mediafireStatus.style.display='block';mediafireStatus.textContent='El enlace no tiene un formato válido.';return;}
- const host=url.hostname.toLowerCase();
- if(url.protocol!=='https:'||(host!=='mediafire.com'&&!host.endsWith('.mediafire.com'))){mediafireStatus.style.display='block';mediafireStatus.textContent='Por seguridad, usa un enlace HTTPS de mediafire.com.';return;}
- window.open(url.href,'_blank','noopener,noreferrer');
  mediafireStatus.style.display='block';
- mediafireStatus.textContent='Se abrió MediaFire en otra pestaña. Descarga el Sysdiagnose desde allí; después vuelve aquí, pulsa Seleccionar Sysdiagnose y elige el archivo en Archivos. La descarga automática desde esta página puede fallar por CORS.';
+ if(!raw){mediafireStatus.textContent='Pega primero el enlace de MediaFire.';return;}
+ let url;try{url=new URL(raw);}catch{mediafireStatus.textContent='El enlace no tiene un formato válido.';return;}
+ const host=url.hostname.toLowerCase();
+ if(url.protocol!=='https:'||(host!=='mediafire.com'&&!host.endsWith('.mediafire.com'))){mediafireStatus.textContent='Por seguridad, usa un enlace HTTPS de mediafire.com.';return;}
+ mediafireLoad.disabled=true;
+ mediafireStatus.textContent='Intentando descargar el archivo aquí mismo…';
+ try{
+  const response=await fetch(url.href,{method:'GET',mode:'cors',credentials:'omit'});
+  if(!response.ok)throw new Error('MediaFire respondió con HTTP '+response.status+'.');
+  const type=(response.headers.get('content-type')||'').toLowerCase();
+  const blob=await response.blob();
+  if(type.includes('text/html')||blob.type.includes('text/html')||blob.size<1024)throw new Error('MediaFire entregó una página web y no el archivo Sysdiagnose. Se necesita un enlace directo de descarga.');
+  let filename='sysdiagnose.tar.gz';
+  const disposition=response.headers.get('content-disposition')||'';
+  const match=disposition.match(/filename\*?=(?:UTF-8''|")?([^";]+)/i);
+  if(match)try{filename=decodeURIComponent(match[1].replace(/"/g,''));}catch{filename=match[1].replace(/"/g,'');}
+  const file=new File([blob],filename,{type:blob.type||'application/gzip',lastModified:Date.now()});
+  const transfer=new DataTransfer();transfer.items.add(file);picker.files=transfer.files;syncSelectedFile();
+  mediafireStatus.textContent='Descarga recibida en esta página. Archivo listo para analizar: '+filename;
+ }catch(error){
+  mediafireStatus.textContent='No se pudo descargar dentro de esta página: '+(error.message||'MediaFire bloqueó la solicitud (posible CORS)')+'. Usa un enlace directo compatible o selecciona el archivo desde Archivos. No se abrió otra pestaña.';
+ }finally{mediafireLoad.disabled=false;}
 });
 function octal(bytes){const s=new TextDecoder().decode(bytes).replace(/\0.*$/,'').trim();return parseInt(s.replace(/[^0-7]/g,''),8)||0;}
 class TarStreamScanner{
