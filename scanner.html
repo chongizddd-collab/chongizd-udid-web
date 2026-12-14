@@ -44,11 +44,15 @@ const picker=document.getElementById('sysfile'), info=document.getElementById('f
 const progress=document.getElementById('progress'),bar=document.getElementById('bar'),phase=document.getElementById('phase'),percent=document.getElementById('percent'),results=document.getElementById('results'),status=document.getElementById('status');
 let chosen=null;
 const rules=[
- {cat:'Modificación del sistema',label:'Indicador de jailbreak / bootstrap',re:/\b(jailbreak|checkra1n|palera1n|unc0ver|bootstrap|ellekit|libhooker)\b/ig},
- {cat:'Herramientas de instrumentación',label:'Indicador de framework de instrumentación',re:/\b(frida-server|frida-gadget|cycript|mobilesubstrate|substrate|substitute)\b/ig},
- {cat:'Gestores o extensiones',label:'Referencia a gestor de paquetes o tweak',re:/\b(cydia|sileo|zebra|snowboard|tweak injection)\b/ig},
- {cat:'Perfiles y administración',label:'Referencia a perfil de configuración o administración',re:/\b(configuration profile|mobileconfig|mdm profile|device management)\b/ig},
- {cat:'VPN y red',label:'Referencia a VPN o proxy',re:/\b(vpn connection|vpnconfiguration|proxyconfiguration|wireguard|openvpn)\b/ig}
+ {cat:'Apps / instalación',label:'Registro relacionado con instalación de apps',re:/\\b(installation succeeded|installed application|application installed|mobileinstallation|installd|installcoordination)\\b/ig},
+ {cat:'GBox',label:'Referencia a GBox en los registros',re:/\\bGBox\\b|com\\.gbox(?:[._-][a-z0-9._-]+)*/ig},
+ {cat:'Free Fire',label:'Referencia a Free Fire (Garena)',re:/\\b(com\\.dts\\.freefire(?:th|max)?|free fire|max\\.freefire)\\b/ig},
+ {cat:'Actividad de Free Fire',label:'Posible inicio o reanudación de Free Fire',re:/(?:launch|resume|foreground|scene[_ ]?did[_ ]?become[_ ]?active|applicationDidBecomeActive)[^\\n]{0,180}(?:com\\.dts\\.freefire(?:th|max)?|free fire)|(?:com\\.dts\\.freefire(?:th|max)?|free fire)[^\\n]{0,180}(?:launch|resume|foreground|scene[_ ]?did[_ ]?become[_ ]?active)/ig},
+ {cat:'Modificación del sistema',label:'Indicador de jailbreak / bootstrap',re:/\\b(jailbreak|checkra1n|palera1n|unc0ver|bootstrap|ellekit|libhooker)\\b/ig},
+ {cat:'Herramientas de instrumentación',label:'Indicador de framework de instrumentación',re:/\\b(frida-server|frida-gadget|cycript|mobilesubstrate|substrate|substitute)\\b/ig},
+ {cat:'Gestores o extensiones',label:'Referencia a gestor de paquetes o tweak',re:/\\b(cydia|sileo|zebra|snowboard|tweak injection)\\b/ig},
+ {cat:'Perfiles y administración',label:'Referencia a perfil de configuración o administración',re:/\\b(configuration profile|mobileconfig|mdm profile|device management)\\b/ig},
+ {cat:'VPN y red',label:'Referencia a VPN o proxy',re:/\\b(vpn connection|vpnconfiguration|proxyconfiguration|wireguard|openvpn)\\b/ig}
 ];
 function setProgress(n,msg){bar.style.width=n+'%';percent.textContent=n+'%';phase.textContent=msg;}
 picker.addEventListener('change',()=>{chosen=picker.files&&picker.files[0]||null;results.style.display='none';results.innerHTML='';if(!chosen){info.style.display='none';scan.disabled=true;return;}info.style.display='block';info.textContent='Archivo seleccionado: '+chosen.name+' · '+(chosen.size/1048576).toFixed(2)+' MB. Se analizará en este dispositivo.';scan.disabled=false;});
@@ -68,7 +72,7 @@ class TarStreamScanner{
    const size=sizeText?parseInt(sizeText.replace(/[^0-7]/g,''),8):0;
    if(!Number.isSafeInteger(size)||size<0)throw new Error('El archivo TAR contiene un tamaño no válido.');
    const type=String.fromCharCode(h[156]||48);
-   const textual=(type==='0'||type===' ')&&(/\.(log|txt|plist|json|csv|ips|panic|crash|xml|conf|report)$/i.test(full)||/diagnostic|system_logs|crashreport|analytics/i.test(full));
+   const textual=(type==='0'||type===' ')&&(/\\.(log|txt|plist|json|csv|ips|panic|crash|xml|conf|report)$/i.test(full)||/diagnostic|system_logs|crashreport|analytics|mobileinstallation|installd|runningboard|springboard|launchservices|appinstallation|applicationstate/i.test(full));
    const keep=textual&&size>0&&size<=4*1048576&&this.scanned<120*1048576;
    this.current={name:full,size,keep,chunks:keep?[]:null,kept:0};
    this.files++;this.remaining=size;this.padding=(512-(size%512))%512;
@@ -98,15 +102,15 @@ async function runScan(){if(!chosen)return;if(!('DecompressionStream'in window))
  const stream=chosen.stream().pipeThrough(new DecompressionStream('gzip'));const reader=stream.getReader();const found=new Map();const device={};const findings=[];window.__chongizdDevice=device;window.__chongizdFindings=findings;
  const parser=new TarStreamScanner((filename,body)=>{
  const read=(re)=>{const m=body.match(re);return m&&m[1]?m[1].trim():null;};
- device.productType=device.productType||read(/(?:ProductType|productType|hw\.model)\s*[=:> ]+["']?([A-Za-z]+\\d+,\\d+)/i);
- device.ios=device.ios||read(/(?:ProductVersion|productVersion|iOS Version|System Version)\s*[=:> ]+["']?(\\d+\\.\\d+(?:\\.\\d+)?)/i);
- device.build=device.build||read(/(?:<key>\s*)?(?:BuildVersion|ProductBuildVersion|Build)(?:\s*<\/key>\s*<string>|\s*[=:> ]+)\s*["']?([A-Z0-9]{5,})/i);
+ device.productType=device.productType||read(/(?:<key>\\s*)?(?:ProductType|productType|hw\\.model)(?:\\s*<\\/key>\\s*<string>|\\s*[=:> ]+)\\s*["']?([A-Za-z]+\\d+,\\d+)/i);
+ device.ios=device.ios||read(/(?:<key>\\s*)?(?:ProductVersion|productVersion|iOS Version|System Version)(?:\\s*<\\/key>\\s*<string>|\\s*[=:> ]+)\\s*["']?(\\d+\\.\\d+(?:\\.\\d+)?)/i);
+ device.build=device.build||read(/(?:<key>\\s*)?(?:BuildVersion|ProductBuildVersion|Build)(?:\\s*<\\/key>\\s*<string>|\\s*[=:> ]+)\\s*["']?([A-Z0-9]{5,})/i);
  for(const rule of rules){rule.re.lastIndex=0;let m;while((m=rule.re.exec(body))!==null){const key=rule.label;if(!found.has(key))found.set(key,{cat:rule.cat,label:rule.label,count:0,files:new Set()});const item=found.get(key);item.count++;item.files.add(filename.split('/').pop().slice(0,90));if(findings.length<2000)findings.push({cat:rule.cat,label:rule.label,file:filename,match:m[0]});if(!m[0].length)rule.re.lastIndex++;}}
  });
  let total=0,compressedRead=0;setProgress(2,'Analizando por bloques…');
  while(true){const part=await reader.read();if(part.done)break;total+=part.value.length;compressedRead=Math.min(chosen.size,Math.round(total));if(total>2*1024*1048576){await reader.cancel();throw new Error('El contenido descomprimido supera el límite de seguridad de 2 GB.');}parser.append(part.value);const pct=5+Math.min(88,Math.round((compressedRead/Math.max(chosen.size,1))*88));setProgress(pct,'Descomprimiendo y revisando por bloques…');}
  const meta=parser.finish();setProgress(100,'Análisis terminado');const items=[...found.values()];const heading=items.length?'Indicadores encontrados':'Sin coincidencias en las reglas aplicadas';
- const d=window.__chongizdDevice||{};const modelNames={'iPhone15,2':'iPhone 14 Pro','iPhone15,3':'iPhone 14 Pro Max','iPhone15,4':'iPhone 15','iPhone15,5':'iPhone 15 Plus','iPhone16,1':'iPhone 15 Pro','iPhone16,2':'iPhone 15 Pro Max','iPhone17,1':'iPhone 16 Pro','iPhone17,2':'iPhone 16 Pro Max','iPhone17,3':'iPhone 16','iPhone17,4':'iPhone 16 Plus'};
+ const d=window.__chongizdDevice||{};const modelNames={'iPhone10,1':'iPhone 8','iPhone10,2':'iPhone 8 Plus','iPhone10,3':'iPhone X','iPhone10,4':'iPhone 8','iPhone10,5':'iPhone 8 Plus','iPhone10,6':'iPhone X','iPhone11,2':'iPhone XS','iPhone11,4':'iPhone XS Max','iPhone11,6':'iPhone XS Max','iPhone11,8':'iPhone XR','iPhone12,1':'iPhone 11','iPhone12,3':'iPhone 11 Pro','iPhone12,5':'iPhone 11 Pro Max','iPhone12,8':'iPhone SE (2.ª gen.)','iPhone13,1':'iPhone 12 mini','iPhone13,2':'iPhone 12','iPhone13,3':'iPhone 12 Pro','iPhone13,4':'iPhone 12 Pro Max','iPhone14,4':'iPhone 13 mini','iPhone14,5':'iPhone 13','iPhone14,2':'iPhone 13 Pro','iPhone14,3':'iPhone 13 Pro Max','iPhone14,6':'iPhone SE (3.ª gen.)','iPhone14,7':'iPhone 14','iPhone14,8':'iPhone 14 Plus','iPhone15,2':'iPhone 14 Pro','iPhone15,3':'iPhone 14 Pro Max','iPhone15,4':'iPhone 15','iPhone15,5':'iPhone 15 Plus','iPhone16,1':'iPhone 15 Pro','iPhone16,2':'iPhone 15 Pro Max','iPhone17,1':'iPhone 16 Pro','iPhone17,2':'iPhone 16 Pro Max','iPhone17,3':'iPhone 16','iPhone17,4':'iPhone 16 Plus','iPhone18,1':'iPhone 17 Pro','iPhone18,2':'iPhone 17 Pro Max','iPhone18,3':'iPhone 17','iPhone18,4':'iPhone 17 Air'};
  const deviceType=d.productType||'No identificado en los registros revisados';const deviceName=modelNames[d.productType]||d.productType||'No identificado';
  const deviceHtml='<div class="device-card"><h2>DISPOSITIVO DETECTADO</h2><div class="device-grid"><div class="device-field"><small>Modelo</small><b>'+escapeHtml(deviceName)+'</b></div><div class="device-field"><small>Identificador</small><b>'+escapeHtml(deviceType)+'</b></div><div class="device-field"><small>Versión iOS</small><b>'+escapeHtml(d.ios||'No disponible')+'</b></div><div class="device-field"><small>Build</small><b>'+escapeHtml(d.build||'No disponible')+'</b></div></div></div>';
  const allFindings=window.__chongizdFindings||[];const findingsHtml=allFindings.length?allFindings.map((x,i)=>'<div class="finding"><b>#'+(i+1)+' · '+escapeHtml(x.cat)+' — '+escapeHtml(x.label)+'</b><div>Archivo: '+escapeHtml(x.file)+'</div><div>Coincidencia: <code>'+escapeHtml(x.match)+'</code></div></div>').join(''):'<div class="result-row"><b>Sin indicadores coincidentes</b><small>Esto no certifica que el dispositivo esté limpio.</small></div>';
