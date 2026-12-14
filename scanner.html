@@ -11,8 +11,8 @@ main{width:min(100%,580px);text-align:center;margin:auto}.crown{width:60px;heigh
 .panel{padding:25px 20px;border:1px solid #492126;border-radius:18px;background:linear-gradient(145deg,#171313,#090909);box-shadow:0 20px 70px #000}
 .tag{color:#ef626b;font-size:10px;letter-spacing:3px;font-weight:900}h1{font-size:clamp(23px,6vw,29px);letter-spacing:1px;margin:12px 0}
 .description{font-size:13px;color:#bdb5b5;line-height:1.65;margin:0 auto 20px;max-width:430px}
-.upload{display:block;border:1px dashed #a33a43;border-radius:14px;padding:23px 14px;background:#100c0d;cursor:pointer}.upload strong{display:block;color:#fff;font-size:14px;margin:9px 0 5px}.upload small{color:#a99c9e;font-size:11px}.upload svg{width:30px;height:30px;color:#ef3542}
-input[type=file]{display:block;position:relative;width:100%;height:auto;margin-top:14px;opacity:1;overflow:visible;color:#fff;font-size:12px;cursor:pointer;z-index:auto}.upload{display:block;position:static;overflow:visible;touch-action:manipulation}
+.upload{display:block;position:relative;overflow:hidden;border:1px dashed #a33a43;border-radius:14px;padding:23px 14px;background:#100c0d;cursor:pointer;touch-action:manipulation}.upload strong{display:block;color:#fff;font-size:14px;margin:9px 0 0}.upload svg{width:30px;height:30px;color:#ef3542}
+.upload input[type=file]{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer;z-index:2}
 .action{width:100%;border:0;border-radius:11px;background:#d92332;color:white;font-weight:900;letter-spacing:1px;padding:14px;margin-top:13px;cursor:pointer}.action:disabled{opacity:.4;cursor:not-allowed}
 .progress-wrap{display:none;margin-top:17px;text-align:left}.progress-head{display:flex;justify-content:space-between;font-size:11px;color:#ddd;margin-bottom:8px}.track{height:7px;background:#302326;border-radius:9px;overflow:hidden}.bar{height:100%;width:0;background:#ef2633;transition:width .2s}
 .notice{margin-top:18px;padding:12px;border-left:3px solid #ef2633;background:#1a1011;text-align:left;color:#c9bfc0;font-size:11px;line-height:1.6}
@@ -26,11 +26,11 @@ footer{margin-top:23px;color:#777;font-size:9px;letter-spacing:2px}
 <div class="brand">CHONG<span>IZD</span></div><div class="sub"><b>•</b> DEVICE SCANNER <b>•</b></div>
 <section class="panel"><div class="tag">CHONGIZD SECURITY LAB</div><h1>SYS DIAGNOSE SCANNER</h1>
 
-<div class="upload" id="uploadbox">
+<label class="upload" id="uploadbox">
 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4m0 0L7 9m5-5 5 5"/><path d="M20 16.5v2A1.5 1.5 0 0 1 18.5 20h-13A1.5 1.5 0 0 1 4 18.5v-2"/></svg>
-<strong>Seleccionar Sysdiagnose</strong><small>Usa el botón de archivos de Safari · .tar.gz o .tgz</small>
+<strong>SELECCIONAR SYSDIAGNOSE</strong>
 <input id="sysfile" type="file" accept=".tar.gz,.tgz,.gz,application/gzip,application/x-gzip">
-</div>
+</label>
 <div id="fileinfo" class="notice" style="display:none" aria-live="polite"></div>
 <button class="action" id="scan" type="button">INICIAR ANÁLISIS</button>
 <div class="progress-wrap" id="progress"><div class="progress-head"><span id="phase">Preparando archivo…</span><span id="percent">0%</span></div><div class="track"><div class="bar" id="bar"></div></div></div>
