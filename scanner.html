@@ -25,8 +25,8 @@ footer{margin-top:23px;color:#777;font-size:9px;letter-spacing:2px}
 <svg class="crown" viewBox="0 0 100 76" fill="none" aria-hidden="true"><path d="M8 17 31 32 49 5 68 32 92 17 79 67H21L8 17Z" stroke="currentColor" stroke-width="7" stroke-linejoin="round"/><path d="M21 67H79" stroke="currentColor" stroke-width="7" stroke-linecap="round"/></svg>
 <div class="brand">CHONG<span>IZD</span></div><div class="sub"><b>•</b> DEVICE SCANNER <b>•</b></div>
 <section class="panel"><div class="tag">CHONGIZD SECURITY LAB</div><h1>SYS DIAGNOSE SCANNER</h1>
-<p class="description">Selecciona un archivo de diagnóstico de iPhone. El análisis se realiza localmente en este navegador; el archivo no se envía a ningún servidor.</p>
-<label class="upload" for="sysfile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4m0 0L7 9m5-5 5 5"/><path d="M20 16.5v2A1.5 1.5 0 0 1 18.5 20h-13A1.5 1.5 0 0 1 4 18.5v-2"/></svg><strong>Tocar para seleccionar archivo</strong><small>Sysdiagnose comprimido: .tar.gz o .tgz</small></label>
+<p class="description">Selecciona un archivo de diagnóstico de iPhone. El análisis se realiza localmente en este navegador; el archivo no se envía a ningún servidor. El análisis se procesa por bloques para reducir el uso de memoria.</p>
+<label class="upload" for="sysfile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4m0 0L7 9m5-5 5 5"/><path d="M20 16.5v2A1.5 1.5 0 0 1 18.5 20h-13A1.5 1.5 0 0 1 4 18.5v-2"/></svg><strong>Tocar para seleccionar archivo</strong><small>Sysdiagnose .tar.gz o .tgz · hasta 500 MB</small></label>
 <input id="sysfile" type="file" accept=".tar.gz,.tgz,application/gzip">
 <div id="fileinfo" class="notice" style="display:none" aria-live="polite"></div>
 <button class="action" id="scan" disabled>INICIAR ANÁLISIS</button>
@@ -53,8 +53,55 @@ const rules=[
 function setProgress(n,msg){bar.style.width=n+'%';percent.textContent=n+'%';phase.textContent=msg;}
 picker.addEventListener('change',()=>{chosen=picker.files&&picker.files[0]||null;results.style.display='none';results.innerHTML='';if(!chosen){info.style.display='none';scan.disabled=true;return;}info.style.display='block';info.textContent='Archivo seleccionado: '+chosen.name+' · '+(chosen.size/1048576).toFixed(2)+' MB. Se analizará en este dispositivo.';scan.disabled=false;});
 function octal(bytes){const s=new TextDecoder().decode(bytes).replace(/\0.*$/,'').trim();return parseInt(s.replace(/[^0-7]/g,''),8)||0;}
-function decodeTar(buf,onText){const b=new Uint8Array(buf);let pos=0,files=0,scanned=0;while(pos+512<=b.length){let zero=true;for(let j=0;j<512;j++){if(b[pos+j]!==0){zero=false;break;}}if(zero)break;const name=new TextDecoder().decode(b.slice(pos,pos+100)).replace(/\0.*$/,'');const prefix=new TextDecoder().decode(b.slice(pos+345,pos+500)).replace(/\0.*$/,'');const full=(prefix?prefix+'/':'')+name;const size=octal(b.slice(pos+124,pos+136));const type=b[pos+156];const dataStart=pos+512;if(!Number.isFinite(size)||size<0||dataStart+size>b.length)throw new Error('El archivo TAR está incompleto o no tiene un formato compatible.');files++;const lower=full.toLowerCase();const textual=/\.(log|txt|plist|json|csv|ips|panic|crash|xml|conf|report)$/i.test(lower)||/diagnostic|system_logs|crashreport|analytics/.test(lower);if(textual&&size>0&&size<=4*1048576&&scanned<120*1048576){const slice=b.slice(dataStart,dataStart+size);const text=new TextDecoder('utf-8').decode(slice);onText(full,text);scanned+=size;}pos=dataStart+Math.ceil(size/512)*512;if(files%300===0)setProgress(35+Math.min(50,Math.round(pos/b.length*50)),'Revisando registros…');}return {files,scanned};}
-async function runScan(){if(!chosen)return;if(!('DecompressionStream'in window)){alert('Este navegador no admite la descompresión local necesaria. Prueba con una versión reciente de Safari.');return;}scan.disabled=true;picker.disabled=true;progress.style.display='block';results.style.display='none';results.innerHTML='';setProgress(5,'Abriendo archivo comprimido…');try{if(chosen.size>150*1048576)throw new Error('El archivo supera el límite de 150 MB.');const stream=chosen.stream().pipeThrough(new DecompressionStream('gzip'));const reader=stream.getReader();const chunks=[];let total=0;while(true){const part=await reader.read();if(part.done)break;total+=part.value.length;if(total>300*1048576){await reader.cancel();throw new Error('El contenido descomprimido supera el límite de seguridad de 300 MB.');}chunks.push(part.value);if(total% (8*1048576)<part.value.length)setProgress(10+Math.min(22,Math.round(total/(300*1048576)*22)),'Descomprimiendo localmente…');}const all=new Uint8Array(total);let offset=0;for(const c of chunks){all.set(c,offset);offset+=c.length;}setProgress(35,'Leyendo archivos del diagnóstico…');const found=new Map();let files=0;const meta=decodeTar(all.buffer,(filename,body)=>{for(const rule of rules){rule.re.lastIndex=0;const hits=body.match(rule.re);if(hits&&hits.length){const key=rule.label;if(!found.has(key))found.set(key,{cat:rule.cat,label:rule.label,count:0,files:new Set()});const item=found.get(key);item.count+=hits.length;item.files.add(filename.split('/').pop().slice(0,90));}}});files=meta.files;setProgress(100,'Análisis terminado');const items=[...found.values()];const heading=items.length?'Indicadores encontrados':'Sin coincidencias en las reglas aplicadas';results.innerHTML='<div class="summary"><strong>'+items.length+'</strong><span>'+heading+'. '+files+' entradas del archivo revisadas.</span></div>'+ (items.length?items.map(x=>'<div class="result-row"><b>'+escapeHtml(x.cat)+' · '+escapeHtml(x.label)+'</b><small>'+x.count+' coincidencia(s) · archivos: '+escapeHtml([...x.files].slice(0,3).join(', '))+'</small></div>').join(''):'<div class="result-row"><b>Sin indicadores coincidentes</b><small>Esto no certifica que el dispositivo esté limpio.</small></div>');results.style.display='block';status.innerHTML='<span class="dot"></span> ANÁLISIS LOCAL COMPLETADO';}catch(e){results.innerHTML='<div class="notice"><b>No se pudo completar el análisis:</b> '+escapeHtml(e.message||'Formato no compatible.')+'</div>';results.style.display='block';setProgress(0,'Análisis detenido');}finally{scan.disabled=false;picker.disabled=false;}}
+class TarStreamScanner{
+ constructor(onText){this.onText=onText;this.buffer=new Uint8Array(0);this.state='header';this.remaining=0;this.padding=0;this.current=null;this.files=0;this.scanned=0;this.finished=false;}
+ append(chunk){if(this.buffer.length){const joined=new Uint8Array(this.buffer.length+chunk.length);joined.set(this.buffer);joined.set(chunk,this.buffer.length);this.buffer=joined;}else this.buffer=chunk;this.process();}
+ process(){let pos=0;while(true){
+  if(this.state==='header'){
+   if(this.buffer.length-pos<512)break;
+   const h=this.buffer.subarray(pos,pos+512);let zero=true;for(let i=0;i<512;i++){if(h[i]!==0){zero=false;break;}}
+   if(zero){this.finished=true;pos+=512;break;}
+   const name=new TextDecoder().decode(h.subarray(0,100)).replace(/\0.*$/,'');
+   const prefix=new TextDecoder().decode(h.subarray(345,500)).replace(/\0.*$/,'');
+   const full=(prefix?prefix+'/':'')+name;
+   const sizeText=new TextDecoder().decode(h.subarray(124,136)).replace(/\0.*$/,'').trim();
+   const size=sizeText?parseInt(sizeText.replace(/[^0-7]/g,''),8):0;
+   if(!Number.isSafeInteger(size)||size<0)throw new Error('El archivo TAR contiene un tamaño no válido.');
+   const type=String.fromCharCode(h[156]||48);
+   const textual=(type==='0'||type===' ')&&(/\.(log|txt|plist|json|csv|ips|panic|crash|xml|conf|report)$/i.test(full)||/diagnostic|system_logs|crashreport|analytics/i.test(full));
+   const keep=textual&&size>0&&size<=4*1048576&&this.scanned<120*1048576;
+   this.current={name:full,size,keep,chunks:keep?[]:null,kept:0};
+   this.files++;this.remaining=size;this.padding=(512-(size%512))%512;
+   this.state=size===0?'padding':'data';
+   pos+=512;
+  }else if(this.state==='data'){
+   if(pos>=this.buffer.length)break;
+   const take=Math.min(this.remaining,this.buffer.length-pos);
+   if(this.current.keep&&this.current.kept<4*1048576){const n=Math.min(take,4*1048576-this.current.kept);if(n>0){this.current.chunks.push(this.buffer.slice(pos,pos+n));this.current.kept+=n;}}
+   pos+=take;this.remaining-=take;
+   if(this.remaining===0){
+    if(this.current.keep&&this.current.chunks.length){const body=new Uint8Array(this.current.kept);let off=0;for(const c of this.current.chunks){body.set(c,off);off+=c.length;}this.onText(this.current.name,new TextDecoder('utf-8').decode(body));this.scanned+=this.current.size;}
+    this.state=this.padding?'padding':'header';
+   }
+  }else if(this.state==='padding'){
+   if(pos>=this.buffer.length)break;
+   const take=Math.min(this.padding,this.buffer.length-pos);pos+=take;this.padding-=take;
+   if(this.padding===0){this.current=null;this.state='header';}
+  }
+ }
+ this.buffer=this.buffer.slice(pos);
+ }
+ finish(){this.process();if(this.state==='data'||this.state==='padding'||(this.buffer.length&&this.buffer.length<512))throw new Error('El archivo TAR está incompleto o no tiene un formato compatible.');return {files:this.files,scanned:this.scanned};}
+}
+async function runScan(){if(!chosen)return;if(!('DecompressionStream'in window)){alert('Este navegador no admite la descompresión local necesaria. Prueba con una versión reciente de Safari.');return;}scan.disabled=true;picker.disabled=true;progress.style.display='block';results.style.display='none';results.innerHTML='';try{
+ if(chosen.size>500*1048576)throw new Error('El archivo supera el nuevo límite de 500 MB.');
+ const stream=chosen.stream().pipeThrough(new DecompressionStream('gzip'));const reader=stream.getReader();const found=new Map();const parser=new TarStreamScanner((filename,body)=>{for(const rule of rules){rule.re.lastIndex=0;const hits=body.match(rule.re);if(hits&&hits.length){const key=rule.label;if(!found.has(key))found.set(key,{cat:rule.cat,label:rule.label,count:0,files:new Set()});const item=found.get(key);item.count+=hits.length;item.files.add(filename.split('/').pop().slice(0,90));}}});
+ let total=0,compressedRead=0;setProgress(2,'Analizando por bloques…');
+ while(true){const part=await reader.read();if(part.done)break;total+=part.value.length;compressedRead=Math.min(chosen.size,Math.round(total));if(total>2*1024*1048576){await reader.cancel();throw new Error('El contenido descomprimido supera el límite de seguridad de 2 GB.');}parser.append(part.value);const pct=5+Math.min(88,Math.round((compressedRead/Math.max(chosen.size,1))*88));setProgress(pct,'Descomprimiendo y revisando por bloques…');}
+ const meta=parser.finish();setProgress(100,'Análisis terminado');const items=[...found.values()];const heading=items.length?'Indicadores encontrados':'Sin coincidencias en las reglas aplicadas';
+ results.innerHTML='<div class="summary"><strong>'+items.length+'</strong><span>'+heading+'. '+meta.files+' entradas del archivo revisadas.</span></div>'+ (items.length?items.map(x=>'<div class="result-row"><b>'+escapeHtml(x.cat)+' · '+escapeHtml(x.label)+'</b><small>'+x.count+' coincidencia(s) · archivos: '+escapeHtml([...x.files].slice(0,3).join(', '))+'</small></div>').join(''):'<div class="result-row"><b>Sin indicadores coincidentes</b><small>Esto no certifica que el dispositivo esté limpio.</small></div>');
+ results.style.display='block';status.innerHTML='<span class="dot"></span> ANÁLISIS LOCAL COMPLETADO';
+ }catch(e){results.innerHTML='<div class="notice"><b>No se pudo completar el análisis:</b> '+escapeHtml(e.message||'Formato no compatible.')+'</div>';results.style.display='block';setProgress(0,'Análisis detenido');}finally{scan.disabled=false;picker.disabled=false;}}
 function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 scan.addEventListener('click',runScan);
 </script></body></html>
