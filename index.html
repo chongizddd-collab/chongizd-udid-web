@@ -8,49 +8,66 @@
 <style>
 :root{color-scheme:dark;font-family:Arial,system-ui,sans-serif;background:#050505;color:#fff}
 *{box-sizing:border-box}
-body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 38%,#351014 0,transparent 52%),#050505;display:grid;place-items:center;padding:24px}
-main{width:min(100%,520px);text-align:center}
-.crown{width:72px;height:58px;color:#ef2633;margin-bottom:12px}
-.brand{font-size:clamp(38px,10vw,58px);font-weight:900;font-style:italic;letter-spacing:-2px}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 20%,#351014 0,transparent 48%),#050505;padding:28px 18px;display:grid;place-items:center}
+main{width:min(100%,560px);text-align:center;margin:auto}
+.crown{width:60px;height:46px;color:#ef2633;margin-bottom:8px}
+.brand{font-size:clamp(36px,10vw,54px);font-weight:900;font-style:italic;letter-spacing:-2px}
 .brand span{color:#ef2633}
-.sub{margin:13px 0 32px;font-size:14px;letter-spacing:4px;font-weight:800}
+.sub{margin:10px 0 25px;font-size:11px;letter-spacing:3px;font-weight:800;color:#ddd}
 .sub b{color:#ef2633}
-.panel{padding:30px 22px;border:1px solid #492126;border-radius:18px;background:linear-gradient(145deg,#171313,#090909);box-shadow:0 20px 70px #000}
+.panel{padding:25px 20px;border:1px solid #492126;border-radius:18px;background:linear-gradient(145deg,#171313,#090909);box-shadow:0 20px 70px #000}
 .tag{color:#ef626b;font-size:10px;letter-spacing:3px;font-weight:900}
-h1{font-size:clamp(23px,6vw,30px);letter-spacing:1px;margin:15px 0}
-.rule{height:2px;width:54px;background:#ed2937;margin:20px auto}
-.message{font-size:14px;color:#bdb5b5;line-height:1.7;margin:0}
-.status{display:inline-flex;align-items:center;gap:9px;margin-top:24px;padding:11px 15px;border:1px solid #633036;border-radius:30px;color:#ffb2b7;font-size:11px;font-weight:900;letter-spacing:1.5px}
+h1{font-size:clamp(23px,6vw,29px);letter-spacing:1px;margin:12px 0}
+.description{font-size:13px;color:#bdb5b5;line-height:1.65;margin:0 auto 20px;max-width:410px}
+.upload{display:block;border:1px dashed #a33a43;border-radius:14px;padding:23px 14px;background:#100c0d;cursor:pointer}
+.upload strong{display:block;color:#fff;font-size:14px;margin:9px 0 5px}
+.upload small{color:#a99c9e;font-size:11px}
+.upload svg{width:30px;height:30px;color:#ef3542}
+input[type=file]{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden}
+.fileinfo{display:none;margin-top:14px;padding:12px;border-radius:10px;background:#171313;color:#eee;font-size:12px;overflow-wrap:anywhere}
+.notice{margin-top:18px;padding:12px;border-left:3px solid #ef2633;background:#1a1011;text-align:left;color:#c9bfc0;font-size:11px;line-height:1.6}
+.status{display:inline-flex;align-items:center;gap:8px;margin-top:18px;padding:10px 13px;border:1px solid #633036;border-radius:30px;color:#ffb2b7;font-size:10px;font-weight:900;letter-spacing:1.2px}
 .dot{width:7px;height:7px;border-radius:50%;background:#ed2937;box-shadow:0 0 12px #ed2937}
-.socials{display:flex;justify-content:center;gap:14px;margin-top:24px}
-.social-link{width:42px;height:42px;display:grid;place-items:center;border:1px solid #633036;border-radius:12px;background:#100d0e;color:#f4eeee;transition:transform .18s,border-color .18s,background .18s}
-.social-link:hover,.social-link:focus-visible{transform:translateY(-2px);border-color:#ed2937;background:#211012;outline:none}
-.social-link svg{width:21px;height:21px;display:block}
-footer{margin-top:27px;color:#777;font-size:9px;letter-spacing:2px}
+.socials{display:flex;justify-content:center;gap:14px;margin-top:22px}
+.social-link{width:40px;height:40px;display:grid;place-items:center;border:1px solid #633036;border-radius:12px;background:#100d0e;color:#f4eeee}
+.social-link svg{width:21px;height:21px}
+footer{margin-top:23px;color:#777;font-size:9px;letter-spacing:2px}
 </style>
 </head>
 <body>
 <main>
 <svg class="crown" viewBox="0 0 100 76" fill="none" aria-hidden="true"><path d="M8 17 31 32 49 5 68 32 92 17 79 67H21L8 17Z" stroke="currentColor" stroke-width="7" stroke-linejoin="round"/><path d="M21 67H79" stroke="currentColor" stroke-width="7" stroke-linecap="round"/></svg>
 <div class="brand">CHONG<span>IZD</span></div>
-<div class="sub"><b>•</b> UDID DEVICE <b>•</b></div>
+<div class="sub"><b>•</b> DEVICE SCANNER <b>•</b></div>
 <section class="panel">
-<div class="tag">CHONGIZD DEVICE PORTAL</div>
-<h1>MANTENIMIENTO TEMPORAL</h1>
-<div class="rule"></div>
-<p class="message">Estamos realizando mejoras en el servicio.<br>Vuelve a intentarlo más tarde.</p>
-<div class="status"><span class="dot"></span> SERVICIO EN MANTENIMIENTO</div>
+<div class="tag">CHONGIZD SECURITY LAB</div>
+<h1>SYS DIAGNOSE SCANNER</h1>
+<p class="description">Selecciona un archivo de diagnóstico de iPhone para preparar su revisión.</p>
+<label class="upload" for="sysfile">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4m0 0L7 9m5-5 5 5"/><path d="M20 16.5v2A1.5 1.5 0 0 1 18.5 20h-13A1.5 1.5 0 0 1 4 18.5v-2"/></svg>
+<strong>Tocar para seleccionar archivo</strong>
+<small>Archivos .tar.gz o .tgz</small>
+</label>
+<input id="sysfile" type="file" accept=".tar.gz,.tgz,application/gzip">
+<div class="fileinfo" id="fileinfo" aria-live="polite"></div>
+<div class="notice"><b>Estado del analizador:</b> interfaz en preparación. El archivo se selecciona únicamente en este dispositivo; todavía no se envía ni se analiza. No se mostrarán detecciones hasta conectar un motor real y validar sus resultados.</div>
+<div class="status"><span class="dot"></span> MOTOR DE ANÁLISIS PENDIENTE</div>
 </section>
 <nav class="socials" aria-label="Enlaces de CHONGIZD">
-<a class="social-link" href="https://discord.gg/qNpxHYvXW" target="_blank" rel="noopener noreferrer" aria-label="Abrir Discord">
-<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.7 5.1A18.3 18.3 0 0 0 15.2 3.7l-.6 1.2a16.8 16.8 0 0 0-5.2 0l-.6-1.2a18.3 18.3 0 0 0-4.5 1.4C1.5 9.3.7 13.4 1.1 17.5a18.5 18.5 0 0 0 5.5 2.8l1.2-2a11.8 11.8 0 0 1-1.9-.9l.5-.4a13.2 13.2 0 0 0 11.2 0l.5.4a11.8 11.8 0 0 1-1.9.9l1.2 2a18.5 18.5 0 0 0 5.5-2.8c.5-4.8-.8-8.9-3.2-12.4ZM8.6 14.8c-1.1 0-2-1-2-2.2s.9-2.2 2-2.2 2 1 2 2.2-.9 2.2-2 2.2Zm6.8 0c-1.1 0-2-1-2-2.2s.9-2.2 2-2.2 2 1 2 2.2-.9 2.2-2 2.2Z"/></svg>
-</a>
-<a class="social-link" href="https://www.instagram.com/chongizd?gwpx=MW0yd3VzN3p3cHR4aA%3D%3D&amp;utm_source=qr" target="_blank" rel="noopener noreferrer" aria-label="Abrir Instagram">
-<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
-</a>
-
+<a class="social-link" href="https://discord.gg/qNpxHYvXW" target="_blank" rel="noopener noreferrer" aria-label="Discord"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.7 5.1A18.3 18.3 0 0 0 15.2 3.7l-.6 1.2a16.8 16.8 0 0 0-5.2 0l-.6-1.2a18.3 18.3 0 0 0-4.5 1.4C1.5 9.3.7 13.4 1.1 17.5a18.5 18.5 0 0 0 5.5 2.8l1.2-2a11.8 11.8 0 0 1-1.9-.9l.5-.4a13.2 13.2 0 0 0 11.2 0l.5.4a11.8 11.8 0 0 1-1.9.9l1.2 2a18.5 18.5 0 0 0 5.5-2.8c.5-4.8-.8-8.9-3.2-12.4ZM8.6 14.8c-1.1 0-2-1-2-2.2s.9-2.2 2-2.2 2 1 2 2.2-.9 2.2-2 2.2Zm6.8 0c-1.1 0-2-1-2-2.2s.9-2.2 2-2.2 2 1 2 2.2-.9 2.2-2 2.2Z"/></svg></a>
+<a class="social-link" href="https://www.instagram.com/chongizd?gwpx=MW0yd3VzN3p3cHR4aA%3D%3D&amp;utm_source=qr" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a>
 </nav>
 <footer>CHONGIZD • PRIVATE DEVICE PORTAL</footer>
 </main>
+<script>
+const picker=document.getElementById('sysfile');
+const info=document.getElementById('fileinfo');
+picker.addEventListener('change',()=>{
+ const file=picker.files&&picker.files[0];
+ if(!file){info.style.display='none';return;}
+ info.textContent='Archivo seleccionado: '+file.name+' · '+(file.size/1024/1024).toFixed(2)+' MB. Aún no se ha analizado ni enviado.';
+ info.style.display='block';
+});
+</script>
 </body>
 </html>
