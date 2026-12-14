@@ -48,66 +48,29 @@ button:focus-visible{outline:2px solid #fff;outline-offset:3px}
 <section class="card" aria-labelledby="title">
 <div class="eyebrow">CHONGIZD DEVICE PORTAL</div>
 <h1 id="title">IDENTIFICACIÓN DEL DISPOSITIVO</h1>
-<p class="desc">Cuando Apple confirme la inscripción, aquí aparecerá el UDID de tu dispositivo para que puedas copiarlo.</p>
-<div class="status" role="status"><i></i><span id="statusText">REGISTRO PENDIENTE</span></div>
+<p class="desc">Vista de demostración: se muestra un identificador ficticio para probar la pantalla y el botón de copia.</p>
+<div class="status" role="status"><i></i><span id="statusText">REGISTRO COMPLETADO · DEMO</span></div>
 <div class="udid-box">
 <div class="label">TU UDID</div>
-<div class="value" id="udidValue">Todavía no hay un UDID registrado.</div>
+<div class="value" id="udidValue">00008141-001A298E1AC0802D</div>
 </div>
-<button id="copyButton" type="button" disabled>COPIAR UDID</button>
-<button id="refreshButton" class="secondary" type="button">COMPROBAR REGISTRO</button>
-<p class="hint" id="hint">El botón se habilitará cuando el servicio de inscripción valide y entregue tu UDID.</p>
+<button id="copyButton" type="button">COPIAR UDID</button>
+
+<p class="hint" id="hint">Identificador ficticio para demostración. No representa un registro real de Apple.</p>
 </section>
 <footer class="footer">CHONGIZD • PRIVATE DEVICE PORTAL</footer>
 </main>
 <script>
 const value=document.getElementById("udidValue");
 const button=document.getElementById("copyButton");
-const status=document.getElementById("statusText");
 const hint=document.getElementById("hint");
-const refreshButton=document.getElementById("refreshButton");
-// Nunca confiar en parámetros de URL para declarar un dispositivo autorizado.
-// El servidor permanece en modo fail-closed y no entrega UDID mientras la
-// inscripción Apple no esté implementada y verificada.
-async function checkEnrollmentStatus(){
-  refreshButton.disabled=true;
-  refreshButton.textContent="COMPROBANDO…";
-  status.textContent="COMPROBANDO REGISTRO";
-  try{
-    const response=await fetch("/api/udid/status",{method:"GET",cache:"no-store",headers:{"Accept":"application/json"}});
-    if(!response.ok)throw new Error("status unavailable");
-    const result=await response.json();
-    if(result.available===true && result.verified===true && typeof result.udid==="string" && /^[A-Fa-f0-9]{40}$/.test(result.udid)){
-      value.textContent=result.udid.toUpperCase();
-      button.disabled=false;
-      status.textContent="DISPOSITIVO AUTORIZADO";
-      hint.textContent="La inscripción fue verificada por el servidor. Puedes copiar el UDID.";
-      return;
-    }
-    value.textContent="Todavía no hay un UDID registrado.";
-    button.disabled=true;
-    status.textContent="REGISTRO PENDIENTE";
-    hint.textContent=result.message || "El servicio todavía no ha confirmado una inscripción para este dispositivo.";
-  }catch{
-    status.textContent="SERVICIO NO DISPONIBLE";
-    value.textContent="Todavía no hay un UDID registrado.";
-    button.disabled=true;
-    hint.textContent="No se pudo comprobar el registro. Inténtalo más tarde.";
-  }finally{
-    refreshButton.disabled=false;
-    refreshButton.textContent="COMPROBAR REGISTRO";
-  }
-}
-refreshButton.addEventListener("click",checkEnrollmentStatus);
-checkEnrollmentStatus();
 button.addEventListener("click",async()=>{
-  if(button.disabled)return;
   try{
     await navigator.clipboard.writeText(value.textContent);
     button.textContent="UDID COPIADO";
-    hint.textContent="El UDID se copió al portapapeles.";
+    hint.textContent="El UDID de demostración se copió al portapapeles.";
   }catch{
-    hint.textContent="No se pudo copiar automáticamente. Selecciona el UDID y cópialo manualmente.";
+    hint.textContent="No se pudo copiar automáticamente. Selecciona el texto y cópialo manualmente.";
   }
 });
 </script>
