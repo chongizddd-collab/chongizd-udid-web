@@ -6,101 +6,38 @@
 <meta name="theme-color" content="#050505">
 <title>chongizd-udid</title>
 <style>
-:root{color-scheme:dark;font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:#050505;color:#f7f7f7}
+:root{color-scheme:dark;font-family:Arial,system-ui,sans-serif;background:#050505;color:#fff}
 *{box-sizing:border-box}
-body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 42%,#241010 0,transparent 48%),#050505}
-.corner{position:absolute;top:20px;right:20px;display:flex;align-items:center;gap:7px;color:#f5f5f5;font-size:12px;font-weight:900;letter-spacing:1.4px}
-.corner-mark{width:27px;height:24px;color:#f02732}
-main{width:min(100% - 32px,680px);margin:auto;min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:82px 0 42px}
-.brand{text-align:center;margin:0 auto 34px;width:100%}
-.crown{width:72px;height:57px;color:#ef2633;display:block;margin:0 auto 8px}
-.brand-name{font-size:clamp(34px,8vw,57px);font-style:italic;font-weight:1000;letter-spacing:-2.5px;line-height:1}
-.brand-name span{color:#ef2633}
-.brand-line{display:flex;align-items:center;justify-content:center;gap:15px;margin-top:14px;font-size:clamp(15px,3.8vw,21px);font-weight:850;letter-spacing:3px}
-.brand-line:before,.brand-line:after{content:"";height:3px;max-width:150px;flex:1;background:#ed2632;border-radius:9px}
-.brand-line small{color:#ed2632;font-size:12px}
-.card{width:100%;max-width:510px;margin:0 auto;background:linear-gradient(145deg,#151515,#0b0b0b);border:1px solid #3a2022;border-radius:20px;padding:clamp(20px,5vw,30px);box-shadow:0 22px 75px #000b}
-.eyebrow{text-align:center;color:#f04a52;font-size:10px;font-weight:900;letter-spacing:2.5px}
-h1{text-align:center;font-size:22px;letter-spacing:1px;margin:10px 0 8px}
-.desc{text-align:center;color:#a7a7a7;font-size:13px;line-height:1.6;margin:0 auto 22px;max-width:390px}
-.status{display:flex;align-items:center;justify-content:center;gap:9px;color:#ff9a9f;font-size:11px;font-weight:900;letter-spacing:1.4px;margin:0 0 22px}
-.status i{width:8px;height:8px;border-radius:50%;background:#e8323d;box-shadow:0 0 12px #e8323d}
-.udid-box{border:1px solid #482528;background:#090909;border-radius:13px;padding:15px}
-.device-panel{margin-top:18px;border:1px solid #302326;background:#0b0b0b;border-radius:13px;padding:15px}
-.device-heading{font-size:10px;font-weight:900;letter-spacing:2px;color:#f04a52;margin-bottom:13px}
-.device-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.device-item{background:#141111;border:1px solid #292020;border-radius:9px;padding:11px;min-width:0}
-.device-item span{display:block;color:#929292;font-size:9px;letter-spacing:1px;margin-bottom:6px}
-.device-item strong{display:block;color:#f4eeee;font-size:12px;overflow-wrap:anywhere;font-weight:750}
-@media(max-width:360px){.device-grid{grid-template-columns:1fr}}
-.label{font-size:9px;color:#a8a8a8;letter-spacing:2px;font-weight:850;margin-bottom:10px}
-.value{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;line-height:1.6;color:#f2f2f2;overflow-wrap:anywhere;min-height:38px}
-#udidValue{filter:blur(6px);user-select:none;letter-spacing:2px}
-button{width:100%;border:0;border-radius:11px;padding:14px 16px;margin-top:13px;background:linear-gradient(100deg,#a91f29,#ed2937);color:white;font-size:12px;font-weight:950;letter-spacing:1.3px;cursor:pointer}
-button:disabled{opacity:.42;cursor:not-allowed}
-button.secondary{background:#171717;border:1px solid #633036;color:#f3dfe0;margin-top:9px}
-button:focus-visible{outline:2px solid #fff;outline-offset:3px}
-.hint{text-align:center;color:#858585;font-size:11px;line-height:1.6;margin:14px 0 0}
-.footer{text-align:center;color:#686868;font-size:9px;letter-spacing:2px;margin-top:26px}
-@media(max-width:420px){.corner{top:14px;right:14px}.brand{margin-bottom:25px}.brand-line{gap:9px;letter-spacing:2px}.card{border-radius:16px}}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 38%,#351014 0,transparent 52%),#050505;display:grid;place-items:center;padding:24px}
+main{width:min(100%,520px);text-align:center}
+.crown{width:72px;height:58px;color:#ef2633;margin-bottom:12px}
+.brand{font-size:clamp(38px,10vw,58px);font-weight:900;font-style:italic;letter-spacing:-2px}
+.brand span{color:#ef2633}
+.sub{margin:13px 0 32px;font-size:14px;letter-spacing:4px;font-weight:800}
+.sub b{color:#ef2633}
+.panel{padding:30px 22px;border:1px solid #492126;border-radius:18px;background:linear-gradient(145deg,#171313,#090909);box-shadow:0 20px 70px #000}
+.tag{color:#ef626b;font-size:10px;letter-spacing:3px;font-weight:900}
+h1{font-size:clamp(23px,6vw,30px);letter-spacing:1px;margin:15px 0}
+.rule{height:2px;width:54px;background:#ed2937;margin:20px auto}
+.message{font-size:14px;color:#bdb5b5;line-height:1.7;margin:0}
+.status{display:inline-flex;align-items:center;gap:9px;margin-top:24px;padding:11px 15px;border:1px solid #633036;border-radius:30px;color:#ffb2b7;font-size:11px;font-weight:900;letter-spacing:1.5px}
+.dot{width:7px;height:7px;border-radius:50%;background:#ed2937;box-shadow:0 0 12px #ed2937}
+footer{margin-top:27px;color:#777;font-size:9px;letter-spacing:2px}
 </style>
 </head>
 <body>
-<div class="corner" aria-label="CHONGIZD"><svg class="corner-mark" viewBox="0 0 64 48" fill="none" aria-hidden="true"><path d="M5 10 19 19 31 3 44 19 59 10 51 42H13L5 10Z" stroke="currentColor" stroke-width="5" stroke-linejoin="round"/></svg><span>CHONGIZD</span></div>
 <main>
-<header class="brand">
 <svg class="crown" viewBox="0 0 100 76" fill="none" aria-hidden="true"><path d="M8 17 31 32 49 5 68 32 92 17 79 67H21L8 17Z" stroke="currentColor" stroke-width="7" stroke-linejoin="round"/><path d="M21 67H79" stroke="currentColor" stroke-width="7" stroke-linecap="round"/></svg>
-<div class="brand-name">CHONG<span>IZD</span></div>
-<div class="brand-line"><small>•</small><span>UDID DEVICE</span><small>•</small></div>
-</header>
-<section class="card" aria-labelledby="title">
-<div class="eyebrow">CHONGIZD DEVICE PORTAL</div>
-<h1 id="title">IDENTIFICACIÓN DEL DISPOSITIVO</h1>
-<p class="desc">Perfil de demostración con datos de ejemplo. No es una lectura ni verificación del hardware real.</p>
-<div class="status" role="status"><i></i><span id="statusText">MANTENIMIENTO TEMPORAL</span></div>
-<div class="udid-box">
-<div class="label">TU UDID</div>
-<div class="value" id="udidValue">00008141-001A298E1AC0802D</div>
-</div>
-<div class="device-panel">
-  <div class="device-heading">PERFIL DE DISPOSITIVO · SIMULACIÓN</div>
-  <div class="device-grid">
-    <div class="device-item"><span>MODELO (SIMULADO)</span><strong>iPhone 18 Pro Max</strong></div>
-    <div class="device-item"><span>ALMACENAMIENTO (FICTICIO)</span><strong>1 TB</strong></div>
-    <div class="device-item"><span>COLOR (SIMULADO)</span><strong>Titanio oscuro</strong></div>
-    <div class="device-item"><span>SISTEMA</span><strong id="deviceOS">Detectando…</strong></div>
-    <div class="device-item"><span>NAVEGADOR</span><strong id="deviceBrowser">Safari</strong></div>
-    <div class="device-item"><span>PANTALLA</span><strong id="deviceScreen">—</strong></div>
-    <div class="device-item"><span>IDIOMA</span><strong id="deviceLanguage">—</strong></div>
-    <div class="device-item"><span>ZONA HORARIA</span><strong id="deviceTimezone">—</strong></div>
-  </div>
-</div>
-<button id="copyButton" type="button">COPIAR UDID</button>
-
-<p class="hint" id="hint">Servicio temporalmente en mantenimiento. Algunas funciones pueden no estar disponibles.</p>
+<div class="brand">CHONG<span>IZD</span></div>
+<div class="sub"><b>•</b> UDID DEVICE <b>•</b></div>
+<section class="panel">
+<div class="tag">CHONGIZD DEVICE PORTAL</div>
+<h1>MANTENIMIENTO TEMPORAL</h1>
+<div class="rule"></div>
+<p class="message">Estamos realizando mejoras en el servicio.<br>Vuelve a intentarlo más tarde.</p>
+<div class="status"><span class="dot"></span> SERVICIO EN MANTENIMIENTO</div>
 </section>
-<footer class="footer">CHONGIZD • PRIVATE DEVICE PORTAL</footer>
+<footer>CHONGIZD • PRIVATE DEVICE PORTAL</footer>
 </main>
-<script>
-const value=document.getElementById("udidValue");
-const button=document.getElementById("copyButton");
-const hint=document.getElementById("hint");
-const ua=navigator.userAgent;
-const iosMatch=ua.match(/OS (\\d+[._]\\d+(?:[._]\\d+)?)/);
-document.getElementById("deviceOS").textContent=iosMatch?"iOS "+iosMatch[1].replace(/_/g,"."):"No disponible";
-document.getElementById("deviceBrowser").textContent=/CriOS/i.test(ua)?"Chrome en iOS":/FxiOS/i.test(ua)?"Firefox en iOS":/EdgiOS/i.test(ua)?"Edge en iOS":/Safari/i.test(ua)?"Safari":"Navegador";
-document.getElementById("deviceScreen").textContent=screen.width+" × "+screen.height+" px";
-document.getElementById("deviceLanguage").textContent=navigator.language||"No disponible";
-document.getElementById("deviceTimezone").textContent=Intl.DateTimeFormat().resolvedOptions().timeZone||"No disponible";
-button.addEventListener("click",async()=>{
-  try{
-    await navigator.clipboard.writeText(value.textContent);
-    button.textContent="UDID COPIADO";
-    hint.textContent="El UDID de demostración se copió al portapapeles.";
-  }catch{
-    hint.textContent="No se pudo copiar automáticamente. Selecciona el texto y cópialo manualmente.";
-  }
-});
-</script>
 </body>
 </html>
