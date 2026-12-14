@@ -72,7 +72,7 @@ class TarStreamScanner{
    const keep=textual&&size>0&&size<=4*1048576&&this.scanned<120*1048576;
    this.current={name:full,size,keep,chunks:keep?[]:null,kept:0};
    this.files++;this.remaining=size;this.padding=(512-(size%512))%512;
-   this.state=size===0?'padding':'data';
+   this.state=size===0?(this.padding?'padding':'header'):'data';
    pos+=512;
   }else if(this.state==='data'){
    if(pos>=this.buffer.length)break;
