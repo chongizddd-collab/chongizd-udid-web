@@ -44,15 +44,15 @@ const picker=document.getElementById('sysfile'), info=document.getElementById('f
 const progress=document.getElementById('progress'),bar=document.getElementById('bar'),phase=document.getElementById('phase'),percent=document.getElementById('percent'),results=document.getElementById('results'),status=document.getElementById('status');
 let chosen=null;
 const rules=[
- {cat:'Apps / instalación',label:'Registro relacionado con instalación de apps',re:/\\b(installation succeeded|installed application|application installed|mobileinstallation|installd|installcoordination)\\b/ig},
- {cat:'GBox',label:'Referencia a GBox en los registros',re:/\\bGBox\\b|com\\.gbox(?:[._-][a-z0-9._-]+)*/ig},
- {cat:'Free Fire',label:'Referencia a Free Fire (Garena)',re:/\\b(com\\.dts\\.freefire(?:th|max)?|free fire|max\\.freefire)\\b/ig},
- {cat:'Actividad de Free Fire',label:'Posible inicio o reanudación de Free Fire',re:/(?:launch|resume|foreground|scene[_ ]?did[_ ]?become[_ ]?active|applicationDidBecomeActive)[^\\n]{0,180}(?:com\\.dts\\.freefire(?:th|max)?|free fire)|(?:com\\.dts\\.freefire(?:th|max)?|free fire)[^\\n]{0,180}(?:launch|resume|foreground|scene[_ ]?did[_ ]?become[_ ]?active)/ig},
- {cat:'Modificación del sistema',label:'Indicador de jailbreak / bootstrap',re:/\\b(jailbreak|checkra1n|palera1n|unc0ver|bootstrap|ellekit|libhooker)\\b/ig},
- {cat:'Herramientas de instrumentación',label:'Indicador de framework de instrumentación',re:/\\b(frida-server|frida-gadget|cycript|mobilesubstrate|substrate|substitute)\\b/ig},
- {cat:'Gestores o extensiones',label:'Referencia a gestor de paquetes o tweak',re:/\\b(cydia|sileo|zebra|snowboard|tweak injection)\\b/ig},
- {cat:'Perfiles y administración',label:'Referencia a perfil de configuración o administración',re:/\\b(configuration profile|mobileconfig|mdm profile|device management)\\b/ig},
- {cat:'VPN y red',label:'Referencia a VPN o proxy',re:/\\b(vpn connection|vpnconfiguration|proxyconfiguration|wireguard|openvpn)\\b/ig}
+ {cat:'Apps / instalación',label:'Registro relacionado con instalación de apps',re:/\b(installation succeeded|installed application|application installed|mobileinstallation|installd|installcoordination)\b/ig},
+ {cat:'GBox',label:'Referencia a GBox en los registros',re:/\bGBox\b|com\.gbox(?:[._-][a-z0-9._-]+)*/ig},
+ {cat:'Free Fire',label:'Referencia a Free Fire (Garena)',re:/\b(com\.dts\.freefire(?:th|max)?|free fire|max\.freefire)\b/ig},
+ {cat:'Actividad de Free Fire',label:'Posible inicio o reanudación de Free Fire',re:/(?:launch|resume|foreground|scene[_ ]?did[_ ]?become[_ ]?active|applicationDidBecomeActive)[^\n]{0,180}(?:com\.dts\.freefire(?:th|max)?|free fire)|(?:com\.dts\.freefire(?:th|max)?|free fire)[^\n]{0,180}(?:launch|resume|foreground|scene[_ ]?did[_ ]?become[_ ]?active)/ig},
+ {cat:'Modificación del sistema',label:'Indicador de jailbreak / bootstrap',re:/\b(jailbreak|checkra1n|palera1n|unc0ver|bootstrap|ellekit|libhooker)\b/ig},
+ {cat:'Herramientas de instrumentación',label:'Indicador de framework de instrumentación',re:/\b(frida-server|frida-gadget|cycript|mobilesubstrate|substrate|substitute)\b/ig},
+ {cat:'Gestores o extensiones',label:'Referencia a gestor de paquetes o tweak',re:/\b(cydia|sileo|zebra|snowboard|tweak injection)\b/ig},
+ {cat:'Perfiles y administración',label:'Referencia a perfil de configuración o administración',re:/\b(configuration profile|mobileconfig|mdm profile|device management)\b/ig},
+ {cat:'VPN y red',label:'Referencia a VPN o proxy',re:/\b(vpn connection|vpnconfiguration|proxyconfiguration|wireguard|openvpn)\b/ig}
 ];
 function setProgress(n,msg){bar.style.width=n+'%';percent.textContent=n+'%';phase.textContent=msg;}
 picker.addEventListener('change',()=>{chosen=picker.files&&picker.files[0]||null;results.style.display='none';results.innerHTML='';if(!chosen){info.style.display='none';scan.disabled=true;return;}info.style.display='block';info.textContent='Archivo seleccionado: '+chosen.name+' · '+(chosen.size/1048576).toFixed(2)+' MB. Se analizará en este dispositivo.';scan.disabled=false;});
@@ -102,9 +102,9 @@ async function runScan(){if(!chosen)return;if(!('DecompressionStream'in window))
  const stream=chosen.stream().pipeThrough(new DecompressionStream('gzip'));const reader=stream.getReader();const found=new Map();const device={};const findings=[];window.__chongizdDevice=device;window.__chongizdFindings=findings;
  const parser=new TarStreamScanner((filename,body)=>{
  const read=(re)=>{const m=body.match(re);return m&&m[1]?m[1].trim():null;};
- device.productType=device.productType||read(/(?:<key>\\s*)?(?:ProductType|productType|hw\\.model)(?:\\s*<\\/key>\\s*<string>|\\s*[=:> ]+)\\s*["']?([A-Za-z]+\\d+,\\d+)/i);
- device.ios=device.ios||read(/(?:<key>\\s*)?(?:ProductVersion|productVersion|iOS Version|System Version)(?:\\s*<\\/key>\\s*<string>|\\s*[=:> ]+)\\s*["']?(\\d+\\.\\d+(?:\\.\\d+)?)/i);
- device.build=device.build||read(/(?:<key>\\s*)?(?:BuildVersion|ProductBuildVersion|Build)(?:\\s*<\\/key>\\s*<string>|\\s*[=:> ]+)\\s*["']?([A-Z0-9]{5,})/i);
+ device.productType=device.productType||read(/(?:<key>\s*)?(?:ProductType|productType|hw\.model)(?:\s*<\/key>\s*<string>|\s*[=:> ]+)\s*["']?([A-Za-z]+\d+,\d+)/i);
+ device.ios=device.ios||read(/(?:<key>\s*)?(?:ProductVersion|productVersion|iOS Version|System Version)(?:\s*<\/key>\s*<string>|\s*[=:> ]+)\s*["']?(\d+\.\d+(?:\.\d+)?)/i);
+ device.build=device.build||read(/(?:<key>\s*)?(?:BuildVersion|ProductBuildVersion|Build)(?:\s*<\/key>\s*<string>|\s*[=:> ]+)\s*["']?([A-Z0-9]{5,})/i);
  for(const rule of rules){rule.re.lastIndex=0;let m;while((m=rule.re.exec(body))!==null){const key=rule.label;if(!found.has(key))found.set(key,{cat:rule.cat,label:rule.label,count:0,files:new Set()});const item=found.get(key);item.count++;item.files.add(filename.split('/').pop().slice(0,90));if(findings.length<2000)findings.push({cat:rule.cat,label:rule.label,file:filename,match:m[0]});if(!m[0].length)rule.re.lastIndex++;}}
  });
  let total=0,compressedRead=0;setProgress(2,'Analizando por bloques…');
