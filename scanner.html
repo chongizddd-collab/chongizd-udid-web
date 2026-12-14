@@ -100,11 +100,11 @@ async function runScan(){if(!chosen)return;if(!('DecompressionStream'in window))
  device.productType=device.productType||read(/(?:<key>\s*)?(?:ProductType|productType|hw\.model)(?:\s*<\/key>\s*<string>|\s*[=:> ]+)\s*["']?([A-Za-z]+\d+,\d+)/i);
  device.ios=device.ios||read(/(?:<key>\s*)?(?:ProductVersion|productVersion|iOS Version|System Version)(?:\s*<\/key>\s*<string>|\s*[=:> ]+)\s*["']?(\d+\.\d+(?:\.\d+)?)/i);
  device.build=device.build||read(/(?:<key>\s*)?(?:BuildVersion|ProductBuildVersion|Build)(?:\s*<\/key>\s*<string>|\s*[=:> ]+)\s*["']?([A-Z0-9]{5,})/i);
- const dmPatterns=[/(?:developer\\s*mode|DeveloperModeStatus|developer_mode)[^\\r\\n]{0,100}?(enabled|disabled|active|inactive|true|false|yes|no|1|0)/ig,/(enabled|disabled|active|inactive|true|false|yes|no|1|0)[^\\r\\n]{0,100}?(?:developer\\s*mode|DeveloperModeStatus|developer_mode)/ig];
+ const dmPatterns=[/(?:developer\s*mode|DeveloperModeStatus|developer_mode)[^\r\n]{0,100}?(enabled|disabled|active|inactive|true|false|yes|no|1|0)/ig,/(enabled|disabled|active|inactive|true|false|yes|no|1|0)[^\r\n]{0,100}?(?:developer\s*mode|DeveloperModeStatus|developer_mode)/ig];
  for(const re of dmPatterns){re.lastIndex=0;let dm;while((dm=re.exec(body))!==null){const val=(dm[1]||'').toLowerCase();const state=['enabled','active','true','yes','1'].includes(val)?'active':['disabled','inactive','false','no','0'].includes(val)?'inactive':null;if(state)devEvidence.add(state);if(!dm[0].length)re.lastIndex++;}}
  if(/mobileinstallation|installd|runningboard|springboard|launchservices|applicationstate/i.test(filename)||/CFBundleIdentifier|applicationProxy|applicationState/i.test(body)){
-  const ids=body.match(/\\b[a-zA-Z][a-zA-Z0-9_-]*(?:\\.[a-zA-Z0-9_-]+){2,}\\b/g)||[];
-  for(const id of ids){if(!/^com\\.apple\\./i.test(id)&&id.length<150&&/(frida|cydia|sileo|zebra|trollstore|dopamine|palera1n|unc0ver|altstore|sideload|scarlet|esign|gbox|filza|openssh|ellekit|libhooker|substitute|substrate|cycript|objection)/i.test(id))appRefs.add(id);}
+  const ids=body.match(/\b[a-zA-Z][a-zA-Z0-9_-]*(?:\.[a-zA-Z0-9_-]+){2,}\b/g)||[];
+  for(const id of ids){if(!/^com\.apple\./i.test(id)&&id.length<150&&/(frida|cydia|sileo|zebra|trollstore|dopamine|palera1n|unc0ver|altstore|sideload|scarlet|esign|gbox|filza|openssh|ellekit|libhooker|substitute|substrate|cycript|objection)/i.test(id))appRefs.add(id);}
  }
  for(const rule of rules){rule.re.lastIndex=0;let m;while((m=rule.re.exec(body))!==null){const key=rule.label;if(!found.has(key))found.set(key,{cat:rule.cat,label:rule.label,count:0,files:new Set()});const item=found.get(key);item.count++;item.files.add(filename.split('/').pop().slice(0,90));if(findings.length<2000)findings.push({cat:rule.cat,label:rule.label,file:filename,match:m[0]});if(!m[0].length)rule.re.lastIndex++;}}
  });
