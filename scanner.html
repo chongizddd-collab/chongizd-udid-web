@@ -32,7 +32,7 @@ footer{margin-top:23px;color:#777;font-size:9px;letter-spacing:2px}
 <input id="sysfile" type="file" accept=".tar.gz,.tgz,.gz,application/gzip,application/x-gzip">
 </div>
 <div id="fileinfo" class="notice" style="display:none" aria-live="polite"></div>
-<button class="action" id="scan" disabled>INICIAR ANÁLISIS</button>
+<button class="action" id="scan" type="button">INICIAR ANÁLISIS</button>
 <div class="progress-wrap" id="progress"><div class="progress-head"><span id="phase">Preparando archivo…</span><span id="percent">0%</span></div><div class="track"><div class="bar" id="bar"></div></div></div>
 <div class="results" id="results" aria-live="polite"></div>
 <div class="notice"><b>Importante:</b> estas son señales para revisar, no una confirmación de hack. Algunas herramientas tienen usos legítimos. El modo desarrollador solo se marca activo o inactivo si hay una señal explícita. Este lector aún no decodifica todos los plists binarios ni bases SQLite: por eso el resultado no equivale a revisar absolutamente todos los datos del Sysdiagnose.</div>
@@ -53,7 +53,7 @@ const rules=[
  {cat:'Instalación alternativa',label:'Tienda o instalador alternativo; no implica por sí solo un hack',re:/\b(altstore|sideloadly|sidestore|esign|gbox|scarlet)\b/ig}
 ];
 function setProgress(n,msg){bar.style.width=n+'%';percent.textContent=n+'%';phase.textContent=msg;}
-picker.addEventListener('change',()=>{chosen=picker.files&&picker.files[0]||null;results.style.display='none';results.innerHTML='';if(!chosen){info.style.display='none';scan.disabled=true;return;}info.style.display='block';info.textContent='Archivo seleccionado: '+chosen.name+' · '+(chosen.size/1048576).toFixed(2)+' MB. Se analizará en este dispositivo.';scan.disabled=false;});
+function syncSelectedFile(){chosen=(picker&&picker.files&&picker.files.length)?picker.files[0]:null;results.style.display='none';results.innerHTML='';if(!chosen){info.style.display='none';return;}info.style.display='block';info.textContent='Archivo seleccionado: '+chosen.name+' · '+(chosen.size/1048576).toFixed(2)+' MB. Pulsa INICIAR ANÁLISIS para comenzar.';scan.disabled=false;}picker.addEventListener('change',syncSelectedFile);picker.addEventListener('input',syncSelectedFile);
 function octal(bytes){const s=new TextDecoder().decode(bytes).replace(/\0.*$/,'').trim();return parseInt(s.replace(/[^0-7]/g,''),8)||0;}
 class TarStreamScanner{
  constructor(onText){this.onText=onText;this.buffer=new Uint8Array(0);this.state='header';this.remaining=0;this.padding=0;this.current=null;this.files=0;this.scanned=0;this.finished=false;}
@@ -95,7 +95,7 @@ class TarStreamScanner{
  }
  finish(){this.process();if(this.state==='data'||this.state==='padding'||(this.buffer.length&&this.buffer.length<512))throw new Error('El archivo TAR está incompleto o no tiene un formato compatible.');return {files:this.files,scanned:this.scanned};}
 }
-async function runScan(){if(!chosen)return;if(!('DecompressionStream'in window)){alert('Este navegador no admite la descompresión local necesaria. Prueba con una versión reciente de Safari.');return;}scan.disabled=true;picker.disabled=true;progress.style.display='block';results.style.display='none';results.innerHTML='';try{
+async function runScan(){chosen=(picker&&picker.files&&picker.files.length)?picker.files[0]:chosen;if(!chosen){info.style.display='block';info.textContent='Primero selecciona un archivo Sysdiagnose en el selector de arriba.';return;}if(!('DecompressionStream'in window)){alert('Este navegador no admite la descompresión local necesaria. Prueba con una versión reciente de Safari.');return;}scan.disabled=true;picker.disabled=true;progress.style.display='block';results.style.display='none';results.innerHTML='';try{
  if(chosen.size>500*1048576)throw new Error('El archivo supera el nuevo límite de 500 MB.');
  const stream=chosen.stream().pipeThrough(new DecompressionStream('gzip'));const reader=stream.getReader();const found=new Map();const device={};const findings=[];const appRefs=new Set();const devEvidence=new Set();let generatedAt=null;let generatedSource='No identificada en el nombre del archivo';const nameDate=chosen.name.match(/(?:sysdiagnose[_-])?(\\d{4})[.-](\\d{2})[.-](\\d{2})[ _T-](\\d{2})[-:.](\\d{2})[-:.](\\d{2})/i);if(nameDate){generatedAt=nameDate[1]+'-'+nameDate[2]+'-'+nameDate[3]+' '+nameDate[4]+':'+nameDate[5]+':'+nameDate[6];generatedSource='Nombre del archivo';}else if(chosen.lastModified){generatedAt=new Date(chosen.lastModified).toLocaleString('es-CL');generatedSource='Modificación del archivo (no confirma generación)';}window.__chongizdDevice=device;window.__chongizdFindings=findings;window.__chongizdApps=appRefs;window.__chongizdDevEvidence=devEvidence;
  const parser=new TarStreamScanner((filename,body)=>{
