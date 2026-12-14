@@ -132,7 +132,7 @@ async function runScan(){chosen=(picker&&picker.files&&picker.files.length)?pick
  const field=(label,value)=>'<div class="sys-field"><small>'+label+'</small><b>'+escapeHtml(value||'No identificado')+'</b></div>';
  const infoHtml='<section class="sys-card"><div class="sys-heading"><span>▣</span><b>VERSIÓN DEL SISTEMA</b></div><div class="sys-main"><div><b>'+escapeHtml(deviceName)+'</b><small>'+escapeHtml(deviceType)+'</small></div><strong>'+escapeHtml(d.ios||'—')+'</strong></div><div class="sys-grid">'+field('Build',d.build)+field('Producto','iPhone OS')+field('Sysdiagnose generado',generatedAt)+field('Origen de fecha',generatedSource)+'</div></section>';
  const infoNote='<a class="home-button" href="./index.html">VOLVER A LA PANTALLA PRINCIPAL</a>';
- results.innerHTML=importantLogsHtml+infoHtml+captureHtml+matchesHtml+woHtml+evidenceHtml+infoNote;
+ results.innerHTML=importantLogsHtml+woHtml+infoNote;
  saveHistory({date:new Date().toLocaleString('es-CL'),size:(chosen.size/1048576).toFixed(2),count:woSignals.length,status:woSignals.length?'W.O.':'SIN ALERTAS VERIFICADAS'});
  results.style.display='block';status.innerHTML='<span class="dot"></span> REVISIÓN PARCIAL COMPLETADA';
  }catch(e){results.innerHTML='<div class="notice"><b>No se pudo completar el análisis:</b> '+escapeHtml(e.message||'Formato no compatible.')+'</div>';results.style.display='block';setProgress(0,'Análisis detenido');}finally{scan.disabled=false;picker.disabled=false;}}
