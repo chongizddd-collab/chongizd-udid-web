@@ -66,7 +66,7 @@ mediafireLoad.addEventListener('click',async()=>{
  const raw=(mediafireUrl.value||'').trim();
  if(!raw){mediafireStatus.style.display='block';mediafireStatus.textContent='Pega primero el enlace de MediaFire.';return;}
  let url;try{url=new URL(raw);}catch{mediafireStatus.style.display='block';mediafireStatus.textContent='El enlace no tiene un formato válido.';return;}
- if(url.protocol!=='https:'||!/(^|\\.)mediafire\\.com$/i.test(url.hostname)){mediafireStatus.style.display='block';mediafireStatus.textContent='Por seguridad, usa un enlace HTTPS de mediafire.com.';return;}
+ if(url.protocol!=='https:'||!/(^|\.)mediafire\.com$/i.test(url.hostname)){mediafireStatus.style.display='block';mediafireStatus.textContent='Por seguridad, usa un enlace HTTPS de mediafire.com.';return;}
  mediafireLoad.disabled=true;mediafireLoad.textContent='DESCARGANDO…';mediafireStatus.style.display='block';mediafireStatus.textContent='Intentando descargar el archivo directamente en este navegador. No se enviará a nuestro servidor.';
  try{
   const response=await fetch(url.href,{method:'GET',mode:'cors',credentials:'omit',redirect:'follow'});
