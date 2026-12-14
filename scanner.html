@@ -106,8 +106,8 @@ async function runScan(){if(!chosen)return;if(!('DecompressionStream'in window))
  device.ios=device.ios||read(/(?:<key>\s*)?(?:ProductVersion|productVersion|iOS Version|System Version)(?:\s*<\/key>\s*<string>|\s*[=:> ]+)\s*["']?(\d+\.\d+(?:\.\d+)?)/i);
  device.build=device.build||read(/(?:<key>\s*)?(?:BuildVersion|ProductBuildVersion|Build)(?:\s*<\/key>\s*<string>|\s*[=:> ]+)\s*["']?([A-Z0-9]{5,})/i);
  if(/mobileinstallation|installd|runningboard|springboard|launchservices|applicationstate/i.test(filename)||/CFBundleIdentifier|applicationProxy|applicationState/i.test(body)){
-  const ids=body.match(/\\b[a-zA-Z][a-zA-Z0-9_-]*(?:\\.[a-zA-Z0-9_-]+){2,}\\b/g)||[];
-  for(const id of ids){if(!/^com\\.apple\\./i.test(id)&&id.length<150)appRefs.add(id);}
+  const ids=body.match(/\b[a-zA-Z][a-zA-Z0-9_-]*(?:\.[a-zA-Z0-9_-]+){2,}\b/g)||[];
+  for(const id of ids){if(!/^com\.apple\./i.test(id)&&id.length<150)appRefs.add(id);}
  }
  for(const rule of rules){rule.re.lastIndex=0;let m;while((m=rule.re.exec(body))!==null){const key=rule.label;if(!found.has(key))found.set(key,{cat:rule.cat,label:rule.label,count:0,files:new Set()});const item=found.get(key);item.count++;item.files.add(filename.split('/').pop().slice(0,90));if(findings.length<2000)findings.push({cat:rule.cat,label:rule.label,file:filename,match:m[0]});if(!m[0].length)rule.re.lastIndex++;}}
  });
