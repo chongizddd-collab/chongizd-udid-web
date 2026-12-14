@@ -100,7 +100,7 @@ async function runScan(){if(!chosen)return;if(!('DecompressionStream'in window))
  const read=(re)=>{const m=body.match(re);return m&&m[1]?m[1].trim():null;};
  device.productType=device.productType||read(/(?:ProductType|productType|hw\.model)\s*[=:> ]+["']?([A-Za-z]+\\d+,\\d+)/i);
  device.ios=device.ios||read(/(?:ProductVersion|productVersion|iOS Version|System Version)\s*[=:> ]+["']?(\\d+\\.\\d+(?:\\.\\d+)?)/i);
- device.build=device.build||read(/(?:BuildVersion|ProductBuildVersion|Build)\s*[=:> ]+["']?([A-Z0-9]{5,})/i);
+ device.build=device.build||read(/(?:<key>\s*)?(?:BuildVersion|ProductBuildVersion|Build)(?:\s*<\/key>\s*<string>|\s*[=:> ]+)\s*["']?([A-Z0-9]{5,})/i);
  for(const rule of rules){rule.re.lastIndex=0;let m;while((m=rule.re.exec(body))!==null){const key=rule.label;if(!found.has(key))found.set(key,{cat:rule.cat,label:rule.label,count:0,files:new Set()});const item=found.get(key);item.count++;item.files.add(filename.split('/').pop().slice(0,90));if(findings.length<2000)findings.push({cat:rule.cat,label:rule.label,file:filename,match:m[0]});if(!m[0].length)rule.re.lastIndex++;}}
  });
  let total=0,compressedRead=0;setProgress(2,'Analizando por bloques…');
