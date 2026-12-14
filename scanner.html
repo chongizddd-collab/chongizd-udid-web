@@ -78,7 +78,7 @@ class TarStreamScanner{
   }else if(this.state==='data'){
    if(pos>=this.buffer.length)break;
    const take=Math.min(this.remaining,this.buffer.length-pos);
-   if(this.current.keep&&this.current.kept<4*1048576){const n=Math.min(take,4*1048576-this.current.kept);if(n>0){this.current.chunks.push(this.buffer.slice(pos,pos+n));this.current.kept+=n;}}
+   if(this.current.keep&&this.current.kept<16*1048576){const n=Math.min(take,16*1048576-this.current.kept);if(n>0){this.current.chunks.push(this.buffer.slice(pos,pos+n));this.current.kept+=n;}}
    pos+=take;this.remaining-=take;
    if(this.remaining===0){
     if(this.current.keep&&this.current.chunks.length){const body=new Uint8Array(this.current.kept);let off=0;for(const c of this.current.chunks){body.set(c,off);off+=c.length;}this.onText(this.current.name,new TextDecoder('utf-8').decode(body).replace(/\\0/g,' '));this.scanned+=this.current.size;}
