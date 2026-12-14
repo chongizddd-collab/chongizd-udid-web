@@ -22,6 +22,10 @@ h1{font-size:clamp(23px,6vw,30px);letter-spacing:1px;margin:15px 0}
 .message{font-size:14px;color:#bdb5b5;line-height:1.7;margin:0}
 .status{display:inline-flex;align-items:center;gap:9px;margin-top:24px;padding:11px 15px;border:1px solid #633036;border-radius:30px;color:#ffb2b7;font-size:11px;font-weight:900;letter-spacing:1.5px}
 .dot{width:7px;height:7px;border-radius:50%;background:#ed2937;box-shadow:0 0 12px #ed2937}
+.socials{display:flex;justify-content:center;gap:14px;margin-top:24px}
+.social-link{width:42px;height:42px;display:grid;place-items:center;border:1px solid #633036;border-radius:12px;background:#100d0e;color:#f4eeee;transition:transform .18s,border-color .18s,background .18s}
+.social-link:hover,.social-link:focus-visible{transform:translateY(-2px);border-color:#ed2937;background:#211012;outline:none}
+.social-link svg{width:21px;height:21px;display:block}
 footer{margin-top:27px;color:#777;font-size:9px;letter-spacing:2px}
 </style>
 </head>
@@ -37,6 +41,14 @@ footer{margin-top:27px;color:#777;font-size:9px;letter-spacing:2px}
 <p class="message">Estamos realizando mejoras en el servicio.<br>Vuelve a intentarlo más tarde.</p>
 <div class="status"><span class="dot"></span> SERVICIO EN MANTENIMIENTO</div>
 </section>
+<nav class="socials" aria-label="Redes sociales">
+<a class="social-link" href="https://discord.gg/qNpxHYvXW" target="_blank" rel="noopener noreferrer" aria-label="Abrir Discord">
+<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.7 5.1A18.3 18.3 0 0 0 15.2 3.7l-.6 1.2a16.8 16.8 0 0 0-5.2 0l-.6-1.2a18.3 18.3 0 0 0-4.5 1.4C1.5 9.3.7 13.4 1.1 17.5a18.5 18.5 0 0 0 5.5 2.8l1.2-2a11.8 11.8 0 0 1-1.9-.9l.5-.4a13.2 13.2 0 0 0 11.2 0l.5.4a11.8 11.8 0 0 1-1.9.9l1.2 2a18.5 18.5 0 0 0 5.5-2.8c.5-4.8-.8-8.9-3.2-12.4ZM8.6 14.8c-1.1 0-2-1-2-2.2s.9-2.2 2-2.2 2 1 2 2.2-.9 2.2-2 2.2Zm6.8 0c-1.1 0-2-1-2-2.2s.9-2.2 2-2.2 2 1 2 2.2-.9 2.2-2 2.2Z"/></svg>
+</a>
+<a class="social-link" href="https://www.instagram.com/chongizd?gwpx=MW0yd3VzN3p3cHR4aA%3D%3D&amp;utm_source=qr" target="_blank" rel="noopener noreferrer" aria-label="Abrir Instagram">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+</a>
+</nav>
 <footer>CHONGIZD • PRIVATE DEVICE PORTAL</footer>
 </main>
 </body>
