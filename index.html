@@ -55,16 +55,18 @@ button:focus-visible{outline:2px solid #fff;outline-offset:3px}
 <section class="card" aria-labelledby="title">
 <div class="eyebrow">CHONGIZD DEVICE PORTAL</div>
 <h1 id="title">IDENTIFICACIÓN DEL DISPOSITIVO</h1>
-<p class="desc">Vista de demostración: se muestra un identificador ficticio para probar la pantalla y el botón de copia.</p>
+<p class="desc">Perfil de demostración con datos de ejemplo. No es una lectura ni verificación del hardware real.</p>
 <div class="status" role="status"><i></i><span id="statusText">REGISTRO COMPLETADO · DEMO</span></div>
 <div class="udid-box">
 <div class="label">TU UDID</div>
 <div class="value" id="udidValue">00008141-001A298E1AC0802D</div>
 </div>
 <div class="device-panel">
-  <div class="device-heading">INFORMACIÓN DEL DISPOSITIVO</div>
+  <div class="device-heading">PERFIL DE DISPOSITIVO · SIMULACIÓN</div>
   <div class="device-grid">
-    <div class="device-item"><span>MODELO</span><strong id="deviceModel">iPhone</strong></div>
+    <div class="device-item"><span>MODELO (SIMULADO)</span><strong>iPhone 18 Pro Max</strong></div>
+    <div class="device-item"><span>ALMACENAMIENTO (FICTICIO)</span><strong>1 TB</strong></div>
+    <div class="device-item"><span>COLOR (SIMULADO)</span><strong>Titanio oscuro</strong></div>
     <div class="device-item"><span>SISTEMA</span><strong id="deviceOS">Detectando…</strong></div>
     <div class="device-item"><span>NAVEGADOR</span><strong id="deviceBrowser">Safari</strong></div>
     <div class="device-item"><span>PANTALLA</span><strong id="deviceScreen">—</strong></div>
@@ -74,7 +76,7 @@ button:focus-visible{outline:2px solid #fff;outline-offset:3px}
 </div>
 <button id="copyButton" type="button">COPIAR UDID</button>
 
-<p class="hint" id="hint">Identificador ficticio para demostración. No representa un registro real de Apple.</p>
+<p class="hint" id="hint">UDID y especificaciones de ejemplo. Modelo y almacenamiento son ficticios; los demás datos se leen del navegador. No acredita un registro de Apple.</p>
 </section>
 <footer class="footer">CHONGIZD • PRIVATE DEVICE PORTAL</footer>
 </main>
@@ -84,7 +86,6 @@ const button=document.getElementById("copyButton");
 const hint=document.getElementById("hint");
 const ua=navigator.userAgent;
 const iosMatch=ua.match(/OS (\\d+[._]\\d+(?:[._]\\d+)?)/);
-document.getElementById("deviceModel").textContent=/iPhone/i.test(ua)?"iPhone (modelo exacto no disponible en Safari)":"Dispositivo Apple";
 document.getElementById("deviceOS").textContent=iosMatch?"iOS "+iosMatch[1].replace(/_/g,"."):"No disponible";
 document.getElementById("deviceBrowser").textContent=/CriOS/i.test(ua)?"Chrome en iOS":/FxiOS/i.test(ua)?"Firefox en iOS":/EdgiOS/i.test(ua)?"Edge en iOS":/Safari/i.test(ua)?"Safari":"Navegador";
 document.getElementById("deviceScreen").textContent=screen.width+" × "+screen.height+" px";
